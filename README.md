@@ -40,4 +40,10 @@ npm run build
 
 Jeder Stand auf `main` wird automatisch auf GitHub Pages veröffentlicht. Keine echten Anmeldedaten in dieses Repository legen.
 
+## Design
+
+Schwarzer Grund, Elemente in Weiß und Rot. Farben und Schrift stehen oben in `src/styles/seite.css`. Die Schrift ist [Anybody](https://fonts.google.com/specimen/Anybody) (freie Lizenz OFL). Die Design-Guideline 2026 sieht Bebas Neue vor, die Abweichung ist gewollt.
+
+Die erste Fassung (weiß, mit Bebas Neue) ist der Commit `eaf1402` und bleibt unter `/v1/` online.
+
 Der AWAKE-Schriftzug (`src/components/Buchstabe.astro`) gehört nur zur JSC 2026/27 und wird mit dem nächsten Motto getauscht.

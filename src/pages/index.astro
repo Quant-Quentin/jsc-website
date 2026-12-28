@@ -20,7 +20,7 @@ import { zustand } from '../lib/zustand';
   </section>
 
   {sprecher.length > 0 && (
-    <section class="block schwarz" aria-labelledby="sprecher">
+    <section class="block" aria-labelledby="sprecher">
       <h2 id="sprecher">Sprecher & Bands</h2>
       <ul class="sprecher">{sprecher.map((s: { name: string; rolle: string }) => <li><h3>{s.name}</h3><p>{s.rolle}</p></li>)}</ul>
     </section>
@@ -74,20 +74,20 @@ import { zustand } from '../lib/zustand';
 <style>
   .einladung { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
   .einladung p { font-size: 1.1875rem; }
-  .einladung h2 { font-size: clamp(2.25rem, 6vw, 5.5rem); line-height: 1; }
+  .einladung h2 { font-size: clamp(2.2rem, 5.6vw, 5.25rem); line-height: 0.98; }
 
   .sprecher { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
 
-  .infos { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid; }
+  .infos { display: grid; grid-template-columns: 1fr 1fr; border-block: var(--linie); }
   .preis { padding: clamp(2.5rem, 6vw, 5.5rem) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; }
-  .preis h2 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); }
-  .zahl { font-size: clamp(3.75rem, 8.2vw, 8rem); line-height: 0.95; letter-spacing: 0.06em; white-space: nowrap; }
+  .preis h2 { font-size: clamp(1.25rem, 2vw, 1.9rem); }
+  .zahl { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
   .preis .knopf { margin-top: 1rem; }
   .wege { display: grid; }
-  .wege li + li { border-top: 3px solid var(--schwarz); }
+  .wege li + li { border-top: var(--linie); }
   .wege a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 7rem; padding: 1.4rem var(--rand) 1.2rem clamp(1.25rem, 4vw, 3.5rem); text-decoration: none; transition: background 0.2s, color 0.2s, padding 0.25s var(--hart); }
   .wege a:hover { background: var(--rot); color: var(--weiss); padding-left: clamp(2rem, 5vw, 4.5rem); }
-  .mehr h3 { color: var(--rot); } .mehr a:hover h3 { color: inherit; }
+  .mehr a { background: var(--weiss); color: var(--schwarz); }
   .wege a:focus-visible { outline-offset: -6px; }
 
   .dienen { display: grid; grid-template-columns: 1fr 1.2fr; }
@@ -95,21 +95,19 @@ import { zustand } from '../lib/zustand';
   .dienen .bild { position: relative; min-height: 24rem; }
   .dienen .bild :global(img) { position: absolute; inset: 0; object-position: 78% 50%; }
 
-  #teilen { border-top: 3px solid var(--schwarz); }
+  #teilen { border-top: var(--linie); }
   .intro { margin: 1rem 0; }
   .karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
   .karten a { display: block; text-decoration: none; }
-  .vorschau { aspect-ratio: 4 / 5; background: var(--schwarz); display: grid; place-items: center; padding: 1.25rem; margin-bottom: 1.1rem; transition: background 0.2s; }
+  .vorschau { aspect-ratio: 4 / 5; background: var(--dunkel); display: grid; place-items: center; padding: 1.25rem; margin-bottom: 1.1rem; transition: background 0.2s; }
   .vorschau img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
   .karten a:hover .vorschau { background: var(--rot); }
-  .laden { display: inline-block; margin-top: 0.5rem; font-size: 1.1rem; color: var(--rot); border-bottom: 3px solid; }
+  .laden { display: inline-block; margin-top: 0.5rem; font-size: 0.95rem; border-bottom: 3px solid var(--rot); }
 
   @media (max-width: 56rem) {
     .einladung, .infos, .dienen { grid-template-columns: 1fr; }
     .dienen .bild { order: -1; min-height: 17rem; }
     .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .vorschau { padding: 0.75rem; }
-    .karten h3 { letter-spacing: 0.12em; }
-    .laden { font-size: 1rem; letter-spacing: 0.1em; }
   }
 </style>

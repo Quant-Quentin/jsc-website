@@ -96,48 +96,50 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
   .zu { margin: 1.5rem 0; }
   .rahmen { display: grid; grid-template-columns: minmax(20rem, 1fr) 2fr; align-items: stretch; }
   .seite { padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 3.5vw, 3.5rem); }
-  .seite h1 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+  .seite h1 { font-size: clamp(1.9rem, 2.5vw, 2.6rem); }
   .schritte { list-style: none; padding: 0; margin: 2.5rem 0; }
-  .schritte li { padding: 0.8rem 0 0.6rem; border-top: 3px solid; opacity: 0.75; }
-  .schritte li[aria-current] { opacity: 1; background: var(--weiss); color: var(--rot); padding-inline: 1rem; }
+  .schritte li { padding: 0.75rem 0; border-top: var(--linie); }
+  .schritte li[aria-current] { background: var(--weiss); color: var(--rot); padding-inline: 1rem; }
   .summe { position: sticky; top: calc(var(--kopf) + 1.5rem); }
-  .summe strong { display: block; font-weight: 400; font-size: 3.25rem; line-height: 1; letter-spacing: 0.06em; }
+  .summe strong { display: block; font-weight: 900; font-size: 2.6rem; line-height: 1.1; letter-spacing: -0.02em; }
 
   form { padding: clamp(2rem, 5vw, 4.5rem) var(--rand); display: grid; gap: 2rem; align-content: start; min-width: 0; }
   form section { display: grid; gap: 2rem; }
   form [hidden] { display: none; }
   h2:focus { outline: 0; }
   h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
-  .fehler { border: 3px solid var(--rot); padding: 1rem 1.25rem; font-weight: 600; }
+  .fehler { background: var(--rot); padding: 1rem 1.25rem; font-weight: 600; }
 
   #personen { display: grid; gap: 2rem; }
   form :global(fieldset) { border: 0; padding: 0; min-width: 0; }
-  form :global(.person), #eltern { border: 3px solid var(--schwarz); padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 1.75rem; display: grid; gap: 1.5rem; position: relative; }
-  form :global(legend) { font-size: 1.5rem; }
+  form :global(.person), #eltern { border: var(--linie); padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 1.75rem; display: grid; gap: 1.5rem; position: relative; }
+  form :global(legend) { font-size: 1.25rem; }
   form :global(.person > legend), #eltern legend { padding: 0 0.6rem 0 0.8rem; margin-left: -0.8rem; }
   form :global(.weg) { justify-self: end; margin: -1rem 0 -1rem; padding: 0.5rem 0; min-height: 2.75rem; background: none; border: 0; text-decoration: underline; cursor: pointer; }
-  form :global(.weg:hover) { color: var(--rot); }
+  form :global(.weg:hover) { text-decoration-color: var(--rot); text-decoration-thickness: 3px; }
   form :global(.felder) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 1.5rem; align-items: end; }
   form :global(label) { font-weight: 600; min-width: 0; }
   form :global(small) { font-weight: 400; font-size: 0.875rem; }
-  form :global(:is(input:not([type='radio'], [type='checkbox']), select, textarea)) { display: block; width: 100%; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.6rem 0.8rem; border: 2px solid var(--schwarz); background: var(--weiss); font-weight: 400; }
-  form :global([aria-invalid='true']) { border-color: var(--rot) !important; box-shadow: inset 0 0 0 1px var(--rot); }
+  form :global(:is(input:not([type='radio'], [type='checkbox']), select, textarea)) { display: block; width: 100%; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.6rem 0.8rem; border: 0; background: var(--weiss); color: var(--schwarz); color-scheme: light; font-weight: 500; }
+  form :global([aria-invalid='true']) { box-shadow: inset 0 0 0 4px var(--rot); }
   form :global(:is([type='radio'], [type='checkbox'])) { accent-color: var(--rot); width: 1.35rem; height: 1.35rem; flex: none; margin: 0; }
-  form :global(.arten legend) { margin-bottom: 0.75rem; font-size: 1.3rem; }
-  form :global(.art) { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border: 2px solid var(--schwarz); margin-top: -2px; cursor: pointer; }
+  form :global(.arten legend) { margin-bottom: 0.75rem; font-size: 1.05rem; }
+  form :global(.art) { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border: var(--linie); margin-top: -2px; cursor: pointer; }
   form :global(.art b), form :global(.art small) { display: block; line-height: 1.35; }
-  form :global(.art strong) { margin-left: auto; white-space: nowrap; }
+  form :global(.art b) { font-weight: 700; hyphens: auto; }
+  form :global(.art strong) { margin-left: auto; white-space: nowrap; font-weight: 700; }
+  @media (max-width: 40rem) { form :global(.art) { gap: 0.75rem; padding-inline: 0.75rem; font-size: 1rem; font-stretch: 82%; } }
   form :global(.art:has(:checked)) { background: var(--rot); color: var(--weiss); }
   form :global(.art:has(:checked) input) { accent-color: var(--schwarz); }
   form :global(.haken) { display: flex; gap: 0.9rem; font-weight: 400; cursor: pointer; padding: 0.35rem 0; line-height: 1.45; }
   form :global(.jung) { border-left: 3px solid var(--rot); padding-left: 1rem; }
 
-  #uebersicht { border-top: 3px solid; }
-  #uebersicht :global(.zeile) { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.5rem; padding: 1.1rem 0; border-bottom: 3px solid; }
+  #uebersicht { border-top: var(--linie); }
+  #uebersicht :global(.zeile) { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.5rem; padding: 1.1rem 0; border-bottom: var(--linie); }
   #uebersicht :global(.zeile p) { grid-column: 1; overflow-wrap: anywhere; }
   #uebersicht :global(.zeile strong:last-child) { grid-area: 1 / 2; white-space: nowrap; }
-  .zahlung { border-top: 3px solid; }
-  .zahlung div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 0.9rem 0; border-bottom: 3px solid; }
+  .zahlung { border-top: var(--linie); }
+  .zahlung div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 0.9rem 0; border-bottom: var(--linie); }
   dd { margin: 0; font-weight: 600; }
   .weiter { display: flex; gap: 1rem; justify-content: space-between; }
   #vor { margin-left: auto; }
@@ -146,10 +148,10 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
     .rahmen { grid-template-columns: 1fr; }
     .seite { padding-block: 1.75rem 1.25rem; }
     .schritte { display: flex; margin: 1.25rem 0; }
-    .schritte li { flex: 1; font-size: 1rem; letter-spacing: 0.1em; padding-top: 0.6rem; }
+    .schritte li { flex: 1; font-size: 0.8125rem; }
     .schritte li, .schritte li[aria-current] { padding-inline: 0.5rem; }
     .summe { position: static; display: flex; justify-content: space-between; align-items: baseline; }
-    .summe strong { font-size: 2.25rem; }
+    .summe strong { font-size: 1.9rem; }
     .weiter .knopf { flex: 1; padding-inline: 1rem; }
   }
 </style>

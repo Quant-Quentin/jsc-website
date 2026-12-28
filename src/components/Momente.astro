@@ -7,7 +7,7 @@ const { titel = 'JSC-Momente' } = Astro.props;
 const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,jpeg,png,webp}', { eager: true });
 const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].default }));
 ---
-<section id="momente" class="schwarz" aria-labelledby="momente-titel">
+<section id="momente" aria-labelledby="momente-titel">
   <div class="kopfzeile">
     <h2 id="momente-titel">{titel}</h2>
     {m.beispiel && <span class="beispiel">Beispielbilder, eure Fotos folgen</span>}
@@ -31,7 +31,7 @@ const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].
 <style>
   .kopfzeile { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: var(--luft) var(--rand) 2.25rem; }
   .pfeile { margin-left: auto; display: flex; }
-  .pfeile .knopf { width: 3.5rem; padding: 0; font-family: Barlow, sans-serif; letter-spacing: 0; }
+  .pfeile .knopf { width: 3.5rem; padding: 0; font-size: 1.35rem; }
   .strecke { display: flex; height: clamp(20rem, 62vh, 40rem); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
   .strecke::-webkit-scrollbar { display: none; }
   li :global(img) { object-position: var(--f) 50%; }

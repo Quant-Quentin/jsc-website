@@ -19,7 +19,7 @@ const stufe = aktuelleStufe(preise.stufen, heute(heuteInDeutschland()));
     <title>{titel ? `${titel} · ${k.name}` : `${k.name} ${k.jahr}`}</title>
     <meta name="description" content={beschreibung} />
     {k.testversion && <meta name="robots" content="noindex, nofollow" />}
-    <meta name="theme-color" content="#dc191e" />
+    <meta name="theme-color" content="#000000" />
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
   </head>
   <body>
@@ -39,5 +39,5 @@ const stufe = aktuelleStufe(preise.stufen, heute(heuteInDeutschland()));
 </html>
 
 <style>
-  .test { background: var(--schwarz); color: var(--weiss); padding: 0.45rem 1rem; font-size: 0.875rem; line-height: 1.35; text-align: center; }
+  .test { background: var(--weiss); color: var(--schwarz); padding: 0.45rem 1rem; font-size: 0.875rem; line-height: 1.35; text-align: center; }
 </style>

@@ -17,26 +17,26 @@ const hier = Astro.url.pathname;
 </header>
 
 <style>
-  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; height: var(--kopf); background: var(--weiss); border-bottom: 3px solid var(--schwarz); }
+  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; height: var(--kopf); background: var(--schwarz); border-bottom: 1px solid rgb(255 255 255 / 0.25); }
   .logo { display: grid; place-items: center; padding: 0 1.25rem; }
   .logo :global(svg) { width: 2.75rem; height: 2.75rem; }
   .logo:hover { color: var(--rot); }
   nav { margin-left: auto; }
   nav ul { display: flex; height: 100%; }
-  nav a { display: flex; align-items: center; height: 100%; padding: 0.2rem 1.2rem 0; text-decoration: none; font-size: 1.2rem; }
-  nav a:hover, nav a[aria-current] { color: var(--rot); }
+  nav a { display: flex; align-items: center; height: 100%; padding: 0 1.2rem; text-decoration: none; font-size: 0.95rem; }
+  nav a:hover, nav a[aria-current] { box-shadow: inset 0 -5px var(--rot); }
   .cta { min-height: 0; margin-left: 0.75rem; }
-  .auf { display: none; background: none; border: 0; border-left: 3px solid var(--schwarz); padding: 0.2rem 0.9rem 0 1.1rem; cursor: pointer; }
+  .auf { display: none; background: none; border: 0; padding: 0 1rem; cursor: pointer; }
   @media (max-width: 56rem) {
     .logo { padding: 0 0.8rem; margin-right: auto; }
-    .cta { font-size: 1.05rem; padding-inline: 0.9rem 0.75rem; letter-spacing: 0.14em; }
-    .auf { display: block; font-size: 1.05rem; letter-spacing: 0.14em; }
+    .cta { font-size: 0.875rem; padding-inline: 0.9rem; }
+    .auf { display: block; font-size: 0.875rem; }
     nav { position: fixed; inset: calc(var(--kopf) + var(--hinweis, 0px)) 0 0; background: var(--rot); color: var(--weiss); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.35s var(--hart), visibility 0s 0.35s; }
     nav.offen { visibility: visible; clip-path: inset(0); transition: clip-path 0.35s var(--hart); }
     nav ul { flex-direction: column; height: auto; }
-    nav li { border-bottom: 3px solid var(--weiss); }
-    nav a { font-size: 2.5rem; padding: 1.5rem var(--rand) 1.2rem; }
-    nav a:hover, nav a[aria-current] { color: var(--schwarz); }
+    nav li { border-bottom: var(--linie); }
+    nav a { font-size: 2.1rem; font-weight: 900; padding: 1.4rem var(--rand); }
+    nav a:hover, nav a[aria-current] { box-shadow: none; background: var(--weiss); color: var(--schwarz); }
   }
 </style>
 
