@@ -1,0 +1,59 @@
+---
+import Logo from './Logo.astro';
+import { url } from '../lib/url';
+import { zustand } from '../lib/zustand';
+const punkte = [['Infos', 'infos/'], ['Momente', '#momente'], ['Dienen', 'dienen/'], ['Teilen', '#teilen']];
+const hier = Astro.url.pathname;
+---
+<header>
+  <a class="logo" href={url()} aria-label="Zur Startseite"><Logo /></a>
+  <nav aria-label="Hauptmenü" id="menue">
+    <ul>
+      {punkte.map(([t, p]) => <li><a class="plakat" href={url(p)} aria-current={!p.startsWith('#') && hier.endsWith('/' + p) ? 'page' : undefined}>{t}</a></li>)}
+    </ul>
+  </nav>
+  <a class="knopf cta" href={zustand.ziel}>{zustand.knopf}</a>
+  <button class="auf plakat" type="button" aria-expanded="false" aria-controls="menue">Menü</button>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; display: flex; align-items: stretch; height: var(--kopf); background: var(--weiss); border-bottom: 3px solid var(--schwarz); }
+  .logo { display: grid; place-items: center; padding: 0 1.25rem; }
+  .logo :global(svg) { width: 2.75rem; height: 2.75rem; }
+  .logo:hover { color: var(--rot); }
+  nav { margin-left: auto; }
+  nav ul { display: flex; height: 100%; }
+  nav a { display: flex; align-items: center; height: 100%; padding: 0.2rem 1.2rem 0; text-decoration: none; font-size: 1.2rem; }
+  nav a:hover, nav a[aria-current] { color: var(--rot); }
+  .cta { min-height: 0; margin-left: 0.75rem; }
+  .auf { display: none; background: none; border: 0; border-left: 3px solid var(--schwarz); padding: 0.2rem 0.9rem 0 1.1rem; cursor: pointer; }
+  @media (max-width: 56rem) {
+    .logo { padding: 0 0.8rem; margin-right: auto; }
+    .cta { font-size: 1.05rem; padding-inline: 0.9rem 0.75rem; letter-spacing: 0.14em; }
+    .auf { display: block; font-size: 1.05rem; letter-spacing: 0.14em; }
+    nav { position: fixed; inset: calc(var(--kopf) + var(--hinweis, 0px)) 0 0; background: var(--rot); color: var(--weiss); visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.35s var(--hart), visibility 0s 0.35s; }
+    nav.offen { visibility: visible; clip-path: inset(0); transition: clip-path 0.35s var(--hart); }
+    nav ul { flex-direction: column; height: auto; }
+    nav li { border-bottom: 3px solid var(--weiss); }
+    nav a { font-size: 2.5rem; padding: 1.5rem var(--rand) 1.2rem; }
+    nav a:hover, nav a[aria-current] { color: var(--schwarz); }
+  }
+</style>
+
+<script>
+  const knopf = document.querySelector<HTMLButtonElement>('header .auf')!;
+  const nav = document.querySelector<HTMLElement>('#menue')!;
+  const kopf = document.querySelector<HTMLElement>('header')!;
+  const stelle = (auf: boolean) => {
+    // Der Testhinweis steht über der Kopfzeile, solange nicht gescrollt wurde.
+    nav.style.setProperty('--hinweis', `${Math.max(0, kopf.getBoundingClientRect().top)}px`);
+    nav.classList.toggle('offen', auf);
+    knopf.setAttribute('aria-expanded', String(auf));
+    knopf.textContent = auf ? 'Zu' : 'Menü';
+    document.body.style.overflow = auf ? 'hidden' : '';
+  };
+  knopf.addEventListener('click', () => stelle(!nav.classList.contains('offen')));
+  nav.addEventListener('click', (e) => (e.target as Element).closest('a') && stelle(false));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('offen')) { stelle(false); knopf.focus(); } });
+  matchMedia('(min-width: 56.01rem)').addEventListener('change', () => stelle(false));
+</script>

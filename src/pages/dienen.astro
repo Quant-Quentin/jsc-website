@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Momente from '../components/Momente.astro';
+import jesus from '../assets/jesus.jpg';
+import t from '../inhalte/teams.json';
+import k from '../inhalte/konferenz.json';
+import { url } from '../lib/url';
+---
+<Seite titel="Dienen" beschreibung="Pack mit an: Such dir ein Team bei der Jesus Saves Conference.">
+  <div class="titelbild">
+    <div class="bild"><Image src={jesus} alt="" widths={[900, 1500, 2172]} sizes="100vw" class="foto" loading="eager" /></div>
+    <div class="text"><h1>Dienen</h1></div>
+  </div>
+
+  <section class="block vers">
+    <blockquote><p class="gross">Dient einander, jeder mit der Gabe, die er empfangen hat.</p><hr class="strich" /><cite class="plakat">1. Petrus 4,10</cite></blockquote>
+  </section>
+
+  <section class="block teams" aria-labelledby="teams">
+    <h2 id="teams">Finde dein Team</h2>
+    {t.beispiel && <span class="beispiel">Beispieltexte, eure Teams und Aufgaben folgen</span>}
+    <ul>
+      {t.teams.map((x) => (
+        <li><h3>{x.name}</h3><p>{x.kurz}</p><details><summary>Mehr lesen</summary><p>{x.mehr}</p></details></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="ende rot">
+    <div><h2>Mach mit</h2><p class="lesen">Wähl dein Team direkt bei der Anmeldung. Fragen beantworten wir unter <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a>.</p></div>
+    <a class="knopf" href={url('anmeldung/')}>Mitarbeiten</a>
+  </section>
+
+  <Momente titel="Mittendrin" />
+</Seite>
+
+<style>
+  .gross { font: 400 clamp(1.9rem, 4.4vw, 3.75rem)/1.1 "Bebas Neue", sans-serif; letter-spacing: 0.2em; text-transform: uppercase; max-width: 22ch; }
+  cite { font-style: normal; }
+  .teams { border-top: 3px solid; }
+  .teams h2 { margin-bottom: 1rem; }
+  .teams ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin-top: 2.5rem; border-top: 3px solid; border-left: 3px solid; }
+  .teams li { padding: 1.75rem 1.75rem 1.4rem; border-right: 3px solid; border-bottom: 3px solid; display: flex; flex-direction: column; gap: 0.6rem; }
+  .teams h3 { color: var(--rot); font-size: 1.9rem; }
+  details { margin-top: auto; }
+  summary { cursor: pointer; font-size: 1.1rem; padding: 0.6rem 0; }
+  summary:hover { color: var(--rot); }
+  .ende { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding: clamp(3rem, 6vw, 5rem) var(--rand); }
+  .ende p { margin-top: 0.75rem; }
+</style>

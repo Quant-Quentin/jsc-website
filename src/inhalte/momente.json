@@ -1,0 +1,10 @@
+{
+  "beispiel": true,
+  "bilder": [
+    { "bild": "jesus.jpg", "text": "Lobpreis im Saal", "fokus": "80%" },
+    { "bild": "gebet.jpg", "text": "Zeit zum Beten", "fokus": "50%" },
+    { "bild": "hand.jpg", "text": "Hände hoch", "fokus": "80%" },
+    { "bild": "bewegung.jpg", "text": "Vor der Bühne", "fokus": "50%" },
+    { "bild": "taube.jpg", "text": "AWAKE", "fokus": "50%" }
+  ]
+}

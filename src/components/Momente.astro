@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import m from '../inhalte/momente.json';
+interface Props { titel?: string }
+const { titel = 'JSC-Momente' } = Astro.props;
+const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,jpeg,png,webp}', { eager: true });
+const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].default }));
+---
+<section id="momente" class="schwarz" aria-labelledby="momente-titel">
+  <div class="kopfzeile">
+    <h2 id="momente-titel">{titel}</h2>
+    {m.beispiel && <span class="beispiel">Beispielbilder, eure Fotos folgen</span>}
+    <div class="pfeile">
+      <button type="button" class="knopf" data-richtung="-1" aria-label="Vorherige Bilder">←</button>
+      <button type="button" class="knopf" data-richtung="1" aria-label="Nächste Bilder">→</button>
+    </div>
+  </div>
+  <ul class="strecke" tabindex="0" aria-label="Bilder, seitlich scrollbar">
+    {bilder.map((b) => {
+      const v = b.src.width / b.src.height;
+      return (
+        <li style={`--v:${Math.min(1.9, Math.max(0.62, v))};--f:${b.fokus ?? '50%'}`}>
+          <Image src={b.src} alt={b.text} widths={[480, 900, 1500]} sizes="(max-width: 56rem) 85vw, 60vw" class="foto" />
+        </li>
+      );
+    })}
+  </ul>
+</section>
+
+<style>
+  .kopfzeile { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; padding: var(--luft) var(--rand) 2.25rem; }
+  .pfeile { margin-left: auto; display: flex; }
+  .pfeile .knopf { width: 3.5rem; padding: 0; font-family: Barlow, sans-serif; letter-spacing: 0; }
+  .strecke { display: flex; height: clamp(20rem, 62vh, 40rem); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .strecke::-webkit-scrollbar { display: none; }
+  li :global(img) { object-position: var(--f) 50%; }
+  .strecke:focus-visible { outline-offset: -4px; }
+  li { flex: none; height: 100%; aspect-ratio: var(--v); max-width: 88vw; scroll-snap-align: center; }
+</style>
+
+<script>
+  for (const teil of document.querySelectorAll('#momente')) {
+    const strecke = teil.querySelector('.strecke')!;
+    for (const k of teil.querySelectorAll<HTMLButtonElement>('[data-richtung]'))
+      k.addEventListener('click', () => strecke.scrollBy({ left: Number(k.dataset.richtung) * strecke.clientWidth * 0.7, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  }
+</script>

@@ -1,0 +1,35 @@
+{
+  "testversion": true,
+  "zustand": "offen",
+  "testDatum": "2026-10-01",
+  "name": "Jesus Saves Conference",
+  "jahr": "2026",
+  "motto": "AWAKE",
+  "beginn": "28.12",
+  "ende": "01.01",
+  "zeitraum": "28.12.2026 bis 01.01.2027",
+  "ort": "Blaubeuren",
+  "vers": { "text": "Nicht durch Macht, nicht durch Kraft, sondern durch meinen Geist.", "stelle": "Sacharja 4,6" },
+  "startvideo": null,
+  "startvideoHochkant": null,
+  "kontakt": "silvester@ecclesia-jugend.de",
+  "standKontakt": "info@silvester-anmeldung.de",
+  "haus": {
+    "name": "Tagungszentrum Blaubeuren",
+    "strasse": "Hessenhöfe 33",
+    "ort": "89143 Blaubeuren",
+    "karte": "https://maps.app.goo.gl/nTfCucz51nSE8g8RA"
+  },
+  "social": {
+    "Instagram": "https://www.instagram.com/jesussavescon/",
+    "Facebook": "https://www.facebook.com/jesussavesconference/",
+    "YouTube": "https://www.youtube.com/channel/UC0y5qWHIWWnLWA7IVHEkpZw"
+  },
+  "rechtliches": {
+    "Einverständniserklärung": "https://silvester-anmeldung.de/einverstaendniserklaerung",
+    "Teilnahmebedingungen": "https://silvester-anmeldung.de/teilnahmebedingungen",
+    "Bankverbindung": "https://silvester-anmeldung.de/bankverbindung",
+    "Datenschutz": "https://silvester-anmeldung.de/datenschutz",
+    "Impressum": "https://silvester-anmeldung.de/impressum"
+  }
+}

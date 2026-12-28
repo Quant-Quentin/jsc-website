@@ -1,0 +1,9 @@
+{
+  "beispiel": true,
+  "dateien": [
+    { "name": "Story", "info": "9:16 für Instagram und WhatsApp", "datei": "teilen/jsc-story.png", "b": 1080, "h": 1920 },
+    { "name": "Beitrag", "info": "4:5 für den Instagram-Feed", "datei": "teilen/jsc-beitrag.png", "b": 1080, "h": 1350 },
+    { "name": "Plakat", "info": "Hochformat zum Ausdrucken", "datei": "teilen/jsc-plakat.png", "b": 1754, "h": 2480 },
+    { "name": "Godi-Folie", "info": "16:9 für die Ansagen", "datei": "teilen/jsc-godi-folie.png", "b": 1920, "h": 1080 }
+  ]
+}

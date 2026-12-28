@@ -1,0 +1,11 @@
+{
+  "beispiel": true,
+  "teams": [
+    { "name": "Check-in", "kurz": "Du bist das erste Gesicht, das alle sehen.", "mehr": "Ankommende begrüßen, Schlüssel und Bänder ausgeben, Fragen beantworten." },
+    { "name": "Technik", "kurz": "Ton, Licht und Bild laufen, weil du da bist.", "mehr": "Aufbau, Betreuung während der Sessions, Abbau am letzten Tag." },
+    { "name": "Lobpreis", "kurz": "Du machst Musik, damit andere singen können.", "mehr": "Proben vor den Sessions, Begleitung der Gottesdienste." },
+    { "name": "Küche & Service", "kurz": "Ohne dich bleibt der Teller leer.", "mehr": "Essensausgabe, Getränke, Speisesaal in Ordnung halten." },
+    { "name": "Gebet", "kurz": "Du nimmst dir Zeit für Einzelne.", "mehr": "Gebet vor, während und nach den Sessions." },
+    { "name": "Medien", "kurz": "Du hältst fest, was hier passiert.", "mehr": "Fotos, Videos und Beiträge für Instagram und die Website." }
+  ]
+}

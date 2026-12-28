@@ -1,0 +1,43 @@
+---
+import '../styles/seite.css';
+import Kopf from '../components/Kopf.astro';
+import Fuss from '../components/Fuss.astro';
+import k from '../inhalte/konferenz.json';
+import preise from '../inhalte/preise.json';
+import { aktuelleStufe, heuteInDeutschland } from '../lib/preise';
+import { heute } from '../lib/zustand';
+import { url } from '../lib/url';
+interface Props { titel?: string; beschreibung?: string }
+const { titel, beschreibung = `${k.name} vom ${k.zeitraum} in ${k.ort}. Gottesdienste, Talks und Gemeinschaft für alle ab 13.` } = Astro.props;
+const stufe = aktuelleStufe(preise.stufen, heute(heuteInDeutschland()));
+---
+<!doctype html>
+<html lang="de" data-stufe={stufe}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titel ? `${titel} · ${k.name}` : `${k.name} ${k.jahr}`}</title>
+    <meta name="description" content={beschreibung} />
+    {k.testversion && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#dc191e" />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+  </head>
+  <body>
+    {k.testversion && <p class="test">Testversion mit Daten und Preisen von 2026/27</p>}
+    <Kopf />
+    <main><slot /></main>
+    <Fuss />
+    {!k.testversion && (
+      <script>
+        import preise from '../inhalte/preise.json';
+        import { aktuelleStufe, heuteInDeutschland } from '../lib/preise';
+        // Preisstufe wechselt am Stichtag von selbst, auch ohne neuen Build.
+        document.documentElement.dataset.stufe = String(aktuelleStufe(preise.stufen, heuteInDeutschland()));
+      </script>
+    )}
+  </body>
+</html>
+
+<style>
+  .test { background: var(--schwarz); color: var(--weiss); padding: 0.45rem 1rem; font-size: 0.875rem; line-height: 1.35; text-align: center; }
+</style>

@@ -1,0 +1,16 @@
+---
+// Buchstaben des AWAKE-Schriftzugs, vermessen aus der Guideline: Feld + feine Schlitze.
+interface Props { b: 'A' | 'W' | 'K' | 'E'; class?: string }
+const { b, class: klasse } = Astro.props;
+const formen = {
+  A: { w: 309, s: [[150, 66, 10, 88], [150, 195, 10, 112]] },
+  W: { w: 379, s: [[98, 0, 10, 178], [274, 0, 10, 178], [186, 213, 10, 94]] },
+  K: { w: 328, s: [[157, 0, 11, 100], [157, 209, 11, 98], [212, 142, 116, 12]] },
+  E: { w: 289, s: [[152, 95, 137, 12], [152, 200, 137, 11]] },
+};
+const f = formen[b];
+---
+<svg class:list={['buchstabe', klasse]} viewBox={`0 0 ${f.w} 307`} preserveAspectRatio="none" aria-hidden="true">
+  <rect width={f.w} height="307" fill="var(--rot)" />
+  {f.s.map(([x, y, w, h]) => <rect class={w > h ? 'quer' : 'hoch'} x={x} y={y} width={w} height={h} fill="#fff" />)}
+</svg>

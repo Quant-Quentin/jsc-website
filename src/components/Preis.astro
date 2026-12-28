@@ -1,0 +1,8 @@
+---
+import preise from '../inhalte/preise.json';
+import { euro } from '../lib/preise';
+/** Preis der gerade gültigen Stufe. Ohne Kategorie: günstigster Preis mit Übernachtung. */
+const mitBett = preise.kategorien.filter((k) => k.id !== 'ohne');
+const ab = preise.stufen.map((_, i) => Math.min(...mitBett.map((k) => k.preise[i])));
+---
+{ab.map((p, i) => <span data-s={i}>{euro(p)}</span>)}

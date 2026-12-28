@@ -1,0 +1,24 @@
+---
+import Logo from './Logo.astro';
+import k from '../inhalte/konferenz.json';
+---
+<footer class="schwarz">
+  <div class="oben">
+    <div><Logo /></div>
+    <p class="plakat">{k.zeitraum}<br />{k.haus.name}<br />{k.haus.strasse}, {k.haus.ort}</p>
+    <ul class="plakat">{Object.entries(k.social).map(([n, l]) => <li><a href={l}>{n}</a></li>)}</ul>
+    <p class="post"><a href={`mailto:${k.kontakt}`}>{k.kontakt}</a></p>
+  </div>
+  <ul class="recht">{Object.entries(k.rechtliches).map(([n, l]) => <li><a href={l}>{n}</a></li>)}</ul>
+</footer>
+
+<style>
+  footer { padding: clamp(3rem, 6vw, 5rem) var(--rand) 2rem; }
+  .oben { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2rem; align-items: start; }
+  .oben :global(svg) { width: 6.5rem; }
+  .plakat { line-height: 1.5; }
+  a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+  .recht { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 3rem; padding-top: 1.25rem; border-top: 1px solid #555; font-size: 0.9375rem; }
+  .recht a { display: inline-block; padding: 0.35rem 0; }
+</style>

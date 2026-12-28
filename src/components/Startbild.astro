@@ -1,0 +1,74 @@
+---
+// Das Raster folgt dem AWAKE-Banner. Hinter den Feldern läuft ein einziges Video (oder Standbild).
+import { getImage } from 'astro:assets';
+import jesus from '../assets/jesus.jpg';
+import Buchstabe from './Buchstabe.astro';
+import k from '../inhalte/konferenz.json';
+import { url } from '../lib/url';
+import { zustand } from '../lib/zustand';
+const bild = await getImage({ src: jesus, width: 2000, format: 'webp', quality: 72 });
+---
+<section class="start" aria-labelledby="motto">
+  <h1 id="motto" class="nur-vorlesen">{k.motto}: {k.name} {k.jahr}, {k.zeitraum} in {k.ort}</h1>
+  <div class="hinten" aria-hidden="true">
+    {k.startvideo ? (
+      <video autoplay muted loop playsinline poster={bild.src}>
+        {k.startvideoHochkant && <source src={url(k.startvideoHochkant)} media="(max-width: 56rem)" type="video/mp4" />}
+        <source src={url(k.startvideo)} type="video/mp4" />
+      </video>
+    ) : <img src={bild.src} alt="" width="2000" height="667" fetchpriority="high" />}
+  </div>
+  <p class="feld weiss name plakat" aria-hidden="true">Jesus<br />Saves<br />Conference<br /><span class="akzent">{k.jahr}</span></p>
+  <Buchstabe b="A" class="feld a1" />
+  <Buchstabe b="W" class="feld w" />
+  <p class="feld weiss wann plakat" aria-hidden="true"><span class="akzent">{k.beginn}</span><i></i>{k.ende}<br /><span class="akzent">{k.ort}</span></p>
+  <Buchstabe b="A" class="feld a2" />
+  <Buchstabe b="K" class="feld k" />
+  <blockquote class="vers plakat">{k.vers.text}<hr class="strich" /><cite>{k.vers.stelle}</cite></blockquote>
+  <Buchstabe b="E" class="feld e" />
+  <a class="feld weiss los plakat" href={zustand.ziel}><strong>{zustand.knopf}</strong><span>{zustand.zeile}</span></a>
+</section>
+
+<style>
+  .start { position: relative; display: grid; overflow: hidden; background: var(--schwarz); height: calc(100svh - var(--kopf) - 2rem); min-height: 34rem; max-height: 68rem;
+    grid-template: 238fr 225fr 226fr 211fr / 277fr 240fr 415fr 199fr 249fr 220fr; }
+  .hinten { position: absolute; inset: 0; }
+  .hinten img, .hinten video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(1.15); }
+  .hinten img { object-position: 78% 50%; animation: fahrt 26s ease-in-out infinite alternate; }
+  @keyframes fahrt { from { transform: scale(1.04); } to { transform: scale(1.22) translate(-3%, 2%); } }
+
+  .start :global(.feld) { position: relative; width: 100%; height: 100%; }
+  .weiss { background: var(--weiss); color: var(--schwarz); display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(0.9rem, 2.3vw, 2.75rem); font-size: clamp(1rem, 1.85vw, 2.1rem); line-height: 1; }
+  .name { display: block; align-content: center; grid-area: 1 / 1; }
+  .start :global(.a1) { grid-area: 1 / 2; } .start :global(.w) { grid-area: 2 / 1; } .wann { grid-area: 1 / 5; display: block; align-content: center; }
+  .start :global(.a2) { grid-area: 2 / 5; } .start :global(.k) { grid-area: 3 / 2; } .start :global(.e) { grid-area: 4 / 4; }
+  .wann i { display: block; width: 1.6rem; height: 3px; background: currentColor; margin: 0.45em 0 0.6em; }
+  .vers { position: relative; grid-area: 3 / 3 / 4 / 7; background: rgb(0 0 0 / 0.86); color: var(--weiss); display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(1rem, 3.2vw, 4rem); font-size: clamp(1.1rem, 1.75vw, 2rem); }
+  .vers { text-wrap: balance; } .vers cite { font-style: normal; } .vers .strich { margin: 0.8rem 0; }
+  .los { grid-area: 4 / 5 / 5 / 7; text-decoration: none; gap: 0.5rem; transition: background 0.2s, color 0.2s; }
+  .los strong { font-weight: 400; color: var(--rot); font-size: 1.35em; }
+  .los span { font-size: 0.72em; }
+  .los:hover { background: var(--rot); color: var(--weiss); } .los:hover strong { color: inherit; }
+  .los:focus-visible { outline-offset: -6px; }
+
+  /* Auftritt: Felder fahren hart ins Raster, danach öffnen sich die Schlitze */
+  .start :global(.feld) { animation: rein 0.6s var(--hart) backwards; animation-delay: var(--d, 0s); }
+  .start :global(.a1) { --d: 0.1s; } .start :global(.w) { --d: 0.2s; } .start :global(.a2) { --d: 0.3s; } .start :global(.k) { --d: 0.4s; } .start :global(.e) { --d: 0.5s; } .wann { --d: 0.25s; } .los { --d: 0.6s; }
+  @keyframes rein { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  .start :global(.hoch), .start :global(.quer) { transform-box: fill-box; animation: auf 0.5s 0.95s var(--hart) backwards; }
+  .start :global(.quer) { transform-origin: right; animation-name: auf-quer; }
+  @keyframes auf { from { transform: scaleY(0); } }
+  @keyframes auf-quer { from { transform: scaleX(0); } }
+
+  @media (max-width: 56rem), (max-aspect-ratio: 1) {
+    .start { max-height: none; height: calc(100svh - var(--kopf) - 2.9rem); min-height: 37rem; grid-template: repeat(5, 1fr) auto auto / 1fr 1fr 1fr; }
+    .name { grid-area: 1 / 1 / 2 / 3; } .start :global(.a1) { grid-area: 1 / 3; }
+    .start :global(.w) { grid-area: 2 / 1; } .start :global(.a2) { grid-area: 3 / 3; }
+    .start :global(.k) { grid-area: 4 / 1; } .wann { grid-area: 4 / 2 / 5 / 4; } .start :global(.e) { grid-area: 5 / 3; }
+    .weiss { font-size: clamp(1.15rem, 5.4vw, 2.4rem); padding-inline: 1.25rem; }
+    .hinten { bottom: 0; } .hinten img { object-position: 74% 50%; }
+    .vers { grid-area: 7 / 1 / 8 / 4; display: none; }
+    .los { grid-area: 6 / 1 / 7 / 4; background: var(--rot); color: var(--weiss); padding-block: 1.3rem 1.1rem; }
+    .los strong { color: inherit; font-size: 1.4em; } .los:hover { background: var(--schwarz); }
+  }
+</style>

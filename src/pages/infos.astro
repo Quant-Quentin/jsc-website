@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import taube from '../assets/taube.jpg';
+import textur from '../assets/textur.jpg';
+import k from '../inhalte/konferenz.json';
+import preise from '../inhalte/preise.json';
+import hotels from '../inhalte/hotels.json';
+import fragen from '../inhalte/fragen.json';
+import { euro } from '../lib/preise';
+import { zustand } from '../lib/zustand';
+---
+<Seite titel="Infos">
+  <div class="titelbild">
+    <div class="bild"><Image src={taube} alt="" widths={[700, 1063]} sizes="100vw" class="foto" loading="eager" /></div>
+    <div class="text"><h1>Infos</h1></div>
+  </div>
+
+  <section id="termine" class="termine" aria-label="Termine">
+    <div><h2>Los geht’s</h2><p class="plakat akzent">Mo, 28.12.2026, 18 Uhr</p><p>Mit dem Abendessen</p></div>
+    <div><h2>Schluss</h2><p class="plakat akzent">Fr, 01.01.2027, 13 Uhr</p><p>Ungefähr, nach der letzten Session</p></div>
+  </section>
+
+  <section class="haus schwarz" aria-labelledby="haus">
+    <div class="text">
+      <h2 id="haus">Tagungs&shy;zentrum Blaubeuren</h2>
+      <p class="lesen">Ein großer Saal, viel Platz fürs Programm und Zimmer direkt vor Ort, im Süden Deutschlands. Du schläfst im Doppelzimmer, im Mehrbettzimmer oder in der Gruppenunterkunft.</p>
+      <p class="plakat">{k.haus.strasse}<br />{k.haus.ort}</p>
+      <a class="knopf" href={k.haus.karte}>Route in Google Maps</a>
+    </div>
+    <div class="bild"><Image src={textur} alt="" widths={[872]} sizes="50vw" class="foto" /><span class="beispiel">Hier kommt ein Foto vom Haus hin</span></div>
+  </section>
+
+  <section class="block" id="preise" aria-labelledby="preise-titel">
+    <h2 id="preise-titel">Preise</h2>
+    <p class="lesen">Pro Person. Hervorgehoben ist der Preis, der gerade gilt.</p>
+    <table>
+      <thead><tr><th scope="col">Unterkunft</th>{preise.stufen.map((s, i) => <th scope="col" data-spalte={i}>{s.name}<small>{s.hinweis}</small></th>)}</tr></thead>
+      <tbody>
+        {preise.kategorien.map((z) => (
+          <tr><th scope="row">{z.name}<small>{z.info}</small></th>{z.preise.map((p, i) => <td data-spalte={i} data-name={preise.stufen[i].name}>{euro(p)}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+    <ul class="hinweise lesen">
+      <li>Geschwister, die alle noch zur Schule gehen oder in Ausbildung sind: 20 € weniger für das zweite Kind, 50 € weniger für das dritte.</li>
+      <li>2er-Zimmer sind vor allem für Ehepaare gedacht. Wenn es eng wird, müssen wir dich eventuell umbuchen.</li>
+      <li>Bitte überweise innerhalb von 14 Tagen nach deiner Anmeldung.</li>
+    </ul>
+    <a class="knopf" href={zustand.ziel}>{zustand.knopf}</a>
+  </section>
+
+  <section class="block unterkunft" id="unterkunft" aria-labelledby="hotels">
+    <h2 id="hotels">Lieber im Hotel?</h2>
+    <p class="lesen">Du kannst auch außerhalb schlafen und nur die Konferenz mit Essen buchen. Diese Häuser sind in der Nähe:</p>
+    <ul>{hotels.map((h) => <li><h3>{h.name}</h3><p>{h.adresse}</p></li>)}</ul>
+  </section>
+
+  <section class="block" id="fragen" aria-labelledby="fragen-titel">
+    <h2 id="fragen-titel">Häufige Fragen</h2>
+    {fragen.map((g) => (
+      <div class="gruppe">
+        <h3 class="akzent">{g.gruppe}</h3>
+        <div>{g.fragen.map((f) => <details><summary>{f.f}</summary><p class="lesen">{f.a}</p></details>)}</div>
+      </div>
+    ))}
+    <p class="lesen">Noch etwas offen? Schreib uns: <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a></p>
+  </section>
+
+  <section class="ende rot"><h2>Bist du dabei?</h2><a class="knopf" href={zustand.ziel}>{zustand.knopf}</a></section>
+</Seite>
+
+<style>
+  .termine { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 3px solid; }
+  .termine > div { padding: clamp(2.5rem, 5vw, 4.5rem) var(--rand); }
+  .termine > div + div { border-left: 3px solid; }
+  .termine h2 { margin-bottom: 0.75rem; }
+
+  .haus { display: grid; grid-template-columns: 1.1fr 1fr; }
+  .haus .text { padding: var(--luft) var(--rand); display: grid; gap: 1.5rem; justify-items: start; }
+  .haus h2 { hyphens: manual; }
+  .haus .bild { position: relative; min-height: 18rem; }
+  .haus .bild :global(img) { position: absolute; inset: 0; }
+  .haus .beispiel { position: absolute; left: 1rem; bottom: 1rem; }
+
+  table { width: 100%; border-collapse: collapse; margin: 2.5rem 0; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 1.1rem 1rem 0.95rem; border-bottom: 3px solid var(--schwarz); vertical-align: middle; }
+  th { letter-spacing: 0.14em; font-size: 1.35rem; }
+  th:first-child { padding-left: 0; }
+  small { display: block; font: 400 0.9375rem/1.4 Barlow, sans-serif; text-transform: none; letter-spacing: 0; }
+  td { font-size: 1.125rem; }
+  :global(html[data-stufe='0']) [data-spalte='0'], :global(html[data-stufe='1']) [data-spalte='1'], :global(html[data-stufe='2']) [data-spalte='2'] { background: var(--rot); color: var(--weiss); border-color: var(--rot); font-weight: 600; }
+  :global(html[data-stufe]) th[data-spalte] { font-weight: 400; }
+  .hinweise { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; }
+  .hinweise li { padding-left: 1.75rem; position: relative; }
+  .hinweise li::before { content: '//'; position: absolute; left: 0; color: var(--rot); font-weight: 600; }
+
+  .unterkunft { border-block: 3px solid; }
+  .unterkunft h2 + p { margin-top: 1rem; }
+  .unterkunft ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-top: 2.5rem; }
+  .unterkunft h3 { padding-top: 1rem; border-top: 3px solid var(--rot); }
+
+  .gruppe { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1rem 3rem; margin: 2.75rem 0; }
+  details { border-top: 3px solid var(--schwarz); }
+  details:last-child { border-bottom: 3px solid var(--schwarz); }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.1rem 0 0.95rem; cursor: pointer; font-size: 1.3rem; letter-spacing: 0.12em; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ''; flex: none; width: 1.1rem; height: 1.1rem; background: linear-gradient(var(--rot) 0 0) center / 100% 3px no-repeat, linear-gradient(var(--rot) 0 0) center / 3px 100% no-repeat; }
+  details[open] summary::after { background-size: 100% 3px, 3px 0; }
+  summary:hover { color: var(--rot); }
+  details p { padding-bottom: 1.4rem; }
+
+  .ende { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding: clamp(3rem, 6vw, 5rem) var(--rand); }
+
+  @media (max-width: 56rem) {
+    .termine, .haus, .gruppe { grid-template-columns: 1fr; }
+    .termine > div + div { border-left: 0; border-top: 3px solid; }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    tbody, tr { display: block; }
+    tr { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 3px solid; padding: 1.25rem 0; }
+    tr th { grid-column: 1 / -1; padding: 0 0 0.75rem; }
+    th, td { border: 0; }
+    td { padding: 0.6rem 0.6rem; font-size: 1rem; }
+    td::before { content: attr(data-name); display: block; font-size: 0.8125rem; font-weight: 400; }
+  }
+</style>

@@ -1,0 +1,15 @@
+{
+  "stufen": [
+    { "name": "Frühbucher", "bis": "2026-10-31", "hinweis": "bis 31.10." },
+    { "name": "Normal", "bis": "2026-11-30", "hinweis": "bis 30.11." },
+    { "name": "Spätbucher", "bis": null, "hinweis": "ab 01.12." }
+  ],
+  "kategorien": [
+    { "id": "gu", "name": "Gruppenunterkunft", "info": "Räume mit 13 oder mehr Betten", "preise": [199.99, 209.99, 219.99] },
+    { "id": "mb-ohne", "name": "Mehrbett-Zimmer ohne Bad", "info": "Ohne eigenes Bad im Zimmer", "preise": [229.99, 249.99, 269.99] },
+    { "id": "mb-mit", "name": "Mehrbett-Zimmer mit Bad", "info": "Bad im Zimmer", "preise": [259.99, 279.99, 299.99] },
+    { "id": "zweier", "name": "2er-Zimmer mit Bad", "info": "Vor allem für Ehepaare", "preise": [279.99, 299.99, 319.99] },
+    { "id": "ohne", "name": "Ohne Übernachtung", "info": "Konferenz mit Essen, du schläfst woanders", "preise": [139.99, 149.99, 159.99] }
+  ],
+  "geschwisterrabatt": [0, 20, 50]
+}

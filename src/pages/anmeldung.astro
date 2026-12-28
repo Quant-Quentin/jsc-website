@@ -1,0 +1,263 @@
+---
+import Seite from '../layouts/Seite.astro';
+import k from '../inhalte/konferenz.json';
+import preise from '../inhalte/preise.json';
+import teams from '../inhalte/teams.json';
+import { euro } from '../lib/preise';
+import { zustand } from '../lib/zustand';
+// Schutz: Die Anmeldung speichert noch nichts und darf so nicht live gehen.
+if (!k.testversion && k.zustand === 'offen') throw new Error('Anmeldung ist noch nicht an Datenbank und E-Mail angebunden.');
+const schritte = ['Personen', 'Kontakt', 'Prüfen'];
+---
+<Seite titel="Anmeldung" beschreibung="Melde dich, deine Geschwister oder deine Gruppe zur Jesus Saves Conference an.">
+  {k.zustand !== 'offen' ? (
+    <section class="block"><h1>Anmeldung</h1><p class="lesen zu">{zustand.zeile}.</p><a class="knopf" href={zustand.ziel}>{zustand.knopf}</a></section>
+  ) : (
+    <div class="rahmen">
+      <div class="seite rot">
+        <h1>An&shy;meldung</h1>
+        <ol class="schritte plakat">{schritte.map((s, i) => <li aria-current={i === 0 ? 'step' : undefined}>{s}</li>)}</ol>
+        <div class="summe" aria-live="polite"><span>Gesamt</span><strong class="plakat" id="summe">0,00 €</strong></div>
+      </div>
+
+      <form id="anmeldung" novalidate>
+        {k.testversion && <p class="beispiel">Zum Ausprobieren: Hier wird nichts gespeichert oder verschickt. Nimm trotzdem lieber erfundene Namen.</p>}
+        <div class="fehler" id="fehler" role="alert" tabindex="-1" hidden></div>
+
+        <section data-schritt="0">
+          <h2 tabindex="-1">Wer kommt mit?</h2>
+          <div id="personen"></div>
+          <button type="button" class="knopf linie" id="dazu">Weitere Person</button>
+        </section>
+
+        <section data-schritt="1" hidden>
+          <h2 tabindex="-1">Wie erreichen wir dich?</h2>
+          <div class="felder">
+            <label>E-Mail<input type="email" name="email" autocomplete="email" required /></label>
+            <label>Telefon<input type="tel" name="telefon" autocomplete="tel" required /></label>
+          </div>
+          <fieldset id="eltern" hidden>
+            <legend>Eltern</legend>
+            <p>Mindestens eine Person ist am ersten Konferenztag unter 18. Dafür brauchen wir einen Elternteil als Kontakt.</p>
+            <div class="felder">
+              <label>Name<input name="elternname" autocomplete="off" required /></label>
+              <label>Telefon<input type="tel" name="elterntelefon" autocomplete="off" required /></label>
+            </div>
+            <p>Die <a href={k.rechtliches['Einverständniserklärung']} target="_blank" rel="noopener">Einverständniserklärung</a> schickst du uns unterschrieben, spätestens Anfang Dezember.</p>
+          </fieldset>
+          <label>Möchtest du uns noch etwas sagen? <small>Freiwillig</small><textarea name="nachricht" rows="3"></textarea></label>
+        </section>
+
+        <section data-schritt="2" hidden>
+          <h2 tabindex="-1">Stimmt alles?</h2>
+          <div id="uebersicht"></div>
+          <label class="haken"><input type="checkbox" name="bedingungen" required /><span>Ich habe die <a href={k.rechtliches.Teilnahmebedingungen} target="_blank" rel="noopener">Teilnahmebedingungen</a> und die <a href={k.rechtliches.Datenschutz} target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
+        </section>
+
+        <section data-schritt="3" hidden>
+          <h2 tabindex="-1">Du bist dabei!</h2>
+          <p class="lesen">So sieht der Abschluss aus. In der fertigen Version bekommst du jetzt eine E-Mail mit allen Angaben und der Bankverbindung.</p>
+          <dl class="zahlung"><div><dt>Betrag</dt><dd id="betrag"></dd></div><div><dt>Verwendungszweck</dt><dd>JSC26-BEISPIEL</dd></div><div><dt>Zahlen bis</dt><dd>14 Tage nach deiner Anmeldung</dd></div></dl>
+          <p class="beispiel">Testversion: Es wurde nichts gespeichert, und du bist nicht angemeldet.</p>
+        </section>
+
+        <div class="weiter"><button type="button" class="knopf linie" id="zurueck" hidden>Zurück</button><button type="submit" class="knopf" id="vor">Weiter</button></div>
+      </form>
+    </div>
+
+    <template id="person">
+      <fieldset class="person">
+        <legend>Person <span class="nr"></span></legend>
+        <button type="button" class="weg">Entfernen</button>
+        <div class="felder">
+          <label>Vorname<input data-f="vorname" autocomplete="off" required /></label>
+          <label>Nachname<input data-f="nachname" autocomplete="off" required /></label>
+          <label>Geburtsdatum<input type="date" data-f="geburt" min="1920-01-01" max={k.testDatum} required /></label>
+          <label>Gemeinde<input data-f="gemeinde" autocomplete="off" required /></label>
+        </div>
+        <p class="jung" hidden>Die JSC ist für alle ab 13. Wer jünger ist, kommt bitte nur zusammen mit der eigenen Jugendgruppe.</p>
+        <fieldset class="arten">
+          <legend>Unterkunft</legend>
+          {preise.kategorien.map((x, n) => (
+            <label class="art"><input type="radio" data-f="art" value={x.id} required checked={n === 0} /><span><b>{x.name}</b><small>{x.info}</small></span><strong>{x.preise.map((p, i) => <span data-s={i}>{euro(p)}</span>)}</strong></label>
+          ))}
+        </fieldset>
+        <div class="felder">
+          <label class="wunsch">Mit wem möchtest du aufs Zimmer? <small>Freiwillig, Vor- und Nachname</small><input data-f="wunsch" autocomplete="off" /></label>
+          <label>Möchtest du mitarbeiten? <small>Freiwillig</small><select data-f="team"><option value="">Nein, diesmal nicht</option>{teams.teams.map((t) => <option>{t.name}</option>)}</select></label>
+        </div>
+        <label class="haken geschwister"><input type="checkbox" data-f="geschwister" /><span>Gehört zu den Geschwistern in dieser Anmeldung und geht noch zur Schule oder ist in Ausbildung</span></label>
+      </fieldset>
+    </template>
+  )}
+</Seite>
+
+<style>
+  .zu { margin: 1.5rem 0; }
+  .rahmen { display: grid; grid-template-columns: minmax(20rem, 1fr) 2fr; align-items: stretch; }
+  .seite { padding: clamp(2rem, 5vw, 4.5rem) clamp(1.25rem, 3.5vw, 3.5rem); }
+  .seite h1 { font-size: clamp(2.25rem, 3.6vw, 3.5rem); }
+  .schritte { list-style: none; padding: 0; margin: 2.5rem 0; }
+  .schritte li { padding: 0.8rem 0 0.6rem; border-top: 3px solid; opacity: 0.75; }
+  .schritte li[aria-current] { opacity: 1; background: var(--weiss); color: var(--rot); padding-inline: 1rem; }
+  .summe { position: sticky; top: calc(var(--kopf) + 1.5rem); }
+  .summe strong { display: block; font-weight: 400; font-size: 3.25rem; line-height: 1; letter-spacing: 0.06em; }
+
+  form { padding: clamp(2rem, 5vw, 4.5rem) var(--rand); display: grid; gap: 2rem; align-content: start; min-width: 0; }
+  form section { display: grid; gap: 2rem; }
+  form [hidden] { display: none; }
+  h2:focus { outline: 0; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 3rem); }
+  .fehler { border: 3px solid var(--rot); padding: 1rem 1.25rem; font-weight: 600; }
+
+  #personen { display: grid; gap: 2rem; }
+  form :global(fieldset) { border: 0; padding: 0; min-width: 0; }
+  form :global(.person), #eltern { border: 3px solid var(--schwarz); padding: 1.5rem clamp(1rem, 2.5vw, 2rem) 1.75rem; display: grid; gap: 1.5rem; position: relative; }
+  form :global(legend) { font-size: 1.5rem; }
+  form :global(.person > legend), #eltern legend { padding: 0 0.6rem 0 0.8rem; margin-left: -0.8rem; }
+  form :global(.weg) { justify-self: end; margin: -1rem 0 -1rem; padding: 0.5rem 0; min-height: 2.75rem; background: none; border: 0; text-decoration: underline; cursor: pointer; }
+  form :global(.weg:hover) { color: var(--rot); }
+  form :global(.felder) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 1.5rem; align-items: end; }
+  form :global(label) { font-weight: 600; min-width: 0; }
+  form :global(small) { font-weight: 400; font-size: 0.875rem; }
+  form :global(:is(input:not([type='radio'], [type='checkbox']), select, textarea)) { display: block; width: 100%; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.6rem 0.8rem; border: 2px solid var(--schwarz); background: var(--weiss); font-weight: 400; }
+  form :global([aria-invalid='true']) { border-color: var(--rot) !important; box-shadow: inset 0 0 0 1px var(--rot); }
+  form :global(:is([type='radio'], [type='checkbox'])) { accent-color: var(--rot); width: 1.35rem; height: 1.35rem; flex: none; margin: 0; }
+  form :global(.arten legend) { margin-bottom: 0.75rem; font-size: 1.3rem; }
+  form :global(.art) { display: flex; align-items: center; gap: 1rem; padding: 0.8rem 1rem; border: 2px solid var(--schwarz); margin-top: -2px; cursor: pointer; }
+  form :global(.art b), form :global(.art small) { display: block; line-height: 1.35; }
+  form :global(.art strong) { margin-left: auto; white-space: nowrap; }
+  form :global(.art:has(:checked)) { background: var(--rot); color: var(--weiss); }
+  form :global(.art:has(:checked) input) { accent-color: var(--schwarz); }
+  form :global(.haken) { display: flex; gap: 0.9rem; font-weight: 400; cursor: pointer; padding: 0.35rem 0; line-height: 1.45; }
+  form :global(.jung) { border-left: 3px solid var(--rot); padding-left: 1rem; }
+
+  #uebersicht { border-top: 3px solid; }
+  #uebersicht :global(.zeile) { display: grid; grid-template-columns: 1fr auto; gap: 0.15rem 1.5rem; padding: 1.1rem 0; border-bottom: 3px solid; }
+  #uebersicht :global(.zeile p) { grid-column: 1; overflow-wrap: anywhere; }
+  #uebersicht :global(.zeile strong:last-child) { grid-area: 1 / 2; white-space: nowrap; }
+  .zahlung { border-top: 3px solid; }
+  .zahlung div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 2rem; padding: 0.9rem 0; border-bottom: 3px solid; }
+  dd { margin: 0; font-weight: 600; }
+  .weiter { display: flex; gap: 1rem; justify-content: space-between; }
+  #vor { margin-left: auto; }
+
+  @media (max-width: 56rem) {
+    .rahmen { grid-template-columns: 1fr; }
+    .seite { padding-block: 1.75rem 1.25rem; }
+    .schritte { display: flex; margin: 1.25rem 0; }
+    .schritte li { flex: 1; font-size: 1rem; letter-spacing: 0.1em; padding-top: 0.6rem; }
+    .schritte li, .schritte li[aria-current] { padding-inline: 0.5rem; }
+    .summe { position: static; display: flex; justify-content: space-between; align-items: baseline; }
+    .summe strong { font-size: 2.25rem; }
+    .weiter .knopf { flex: 1; padding-inline: 1rem; }
+  }
+</style>
+
+<script>
+  import daten from '../inhalte/preise.json';
+  import konferenz from '../inhalte/konferenz.json';
+  import { aktuelleStufe, alterAm, euro, heuteInDeutschland, rabatte, summe } from '../lib/preise';
+
+  const form = document.querySelector<HTMLFormElement>('#anmeldung');
+  if (form) {
+    const $ = <T extends HTMLElement>(s: string, in_: ParentNode = document) => in_.querySelector<T>(s)!;
+    const liste = $('#personen');
+    const vorlage = $<HTMLTemplateElement>('#person');
+    const fehler = $('#fehler');
+    const beginn = `${konferenz.jahr}-${konferenz.beginn.split('.').reverse().join('-')}`;
+    const stufe = aktuelleStufe(daten.stufen, konferenz.testversion ? konferenz.testDatum : heuteInDeutschland());
+    let schritt = 0;
+    let zaehler = 0;
+
+    const karten = () => [...liste.querySelectorAll<HTMLElement>('.person')];
+    const wert = (p: HTMLElement, f: string) => $<HTMLInputElement>(`[data-f="${f}"]`, p).value.trim();
+    const person = (p: HTMLElement) => {
+      const art = daten.kategorien.find((x) => x.id === $<HTMLInputElement>('[data-f="art"]:checked', p).value)!;
+      const geburt = wert(p, 'geburt');
+      return {
+        name: `${wert(p, 'vorname')} ${wert(p, 'nachname')}`, gemeinde: wert(p, 'gemeinde'), team: wert(p, 'team'),
+        wunsch: art.id === 'ohne' ? '' : wert(p, 'wunsch'), art: art.name, ohne: art.id === 'ohne', preis: art.preise[stufe],
+        alter: geburt ? alterAm(geburt, beginn) : null, geschwisterkind: $<HTMLInputElement>('[data-f="geschwister"]', p).checked,
+      };
+    };
+
+    const rechne = () => {
+      const alle = karten();
+      const p = alle.map(person);
+      alle.forEach((el, i) => {
+        $('.nr', el).textContent = String(i + 1);
+        $('.weg', el).hidden = alle.length === 1;
+        $('.geschwister', el).hidden = alle.length === 1;
+        $('.wunsch', el).hidden = p[i].ohne;
+        $('.jung', el).hidden = p[i].alter === null || p[i].alter! >= 13;
+      });
+      // Ein Geschwisterkind allein ergibt keinen Rabatt, dafür sorgt die Staffel (erstes Kind: 0 €).
+      const gesamt = euro(summe(alle.length === 1 ? [{ ...p[0], geschwisterkind: false }] : p, daten.geschwisterrabatt));
+      $('#summe').textContent = gesamt;
+      $('#betrag').textContent = gesamt;
+      const minderjaehrig = p.some((x) => x.alter !== null && x.alter < 18);
+      const eltern = $<HTMLFieldSetElement>('#eltern');
+      eltern.hidden = !minderjaehrig;
+      eltern.disabled = !minderjaehrig;
+    };
+
+    const neu = () => {
+      const el = (vorlage.content.cloneNode(true) as DocumentFragment).firstElementChild as HTMLElement;
+      const id = ++zaehler;
+      el.querySelectorAll<HTMLInputElement>('[type=radio]').forEach((r) => (r.name = `art-${id}`));
+      $('.weg', el).addEventListener('click', () => { el.remove(); rechne(); $('#dazu').focus(); });
+      liste.append(el);
+      rechne();
+      return el;
+    };
+
+    const zeige = (n: number) => {
+      schritt = n;
+      fehler.hidden = true;
+      form.querySelectorAll<HTMLElement>('[data-schritt]').forEach((s) => (s.hidden = Number(s.dataset.schritt) !== n));
+      document.querySelectorAll('.schritte li').forEach((li, i) => (i === n ? li.setAttribute('aria-current', 'step') : li.removeAttribute('aria-current')));
+      $('#zurueck').hidden = n === 0 || n === 3;
+      $('#vor').hidden = n === 3;
+      $('#vor').textContent = n === 2 ? 'Verbindlich anmelden' : 'Weiter';
+      if (n === 2) uebersicht();
+      const titel = $(`[data-schritt="${n}"] h2`);
+      titel.focus({ preventScroll: true });
+      form.scrollIntoView();
+    };
+
+    const uebersicht = () => {
+      const p = karten().map(person);
+      const r = rabatte(p.length === 1 ? [{ ...p[0], geschwisterkind: false }] : p, daten.geschwisterrabatt);
+      $('#uebersicht').replaceChildren(...p.map((x, i) => {
+        const z = document.createElement('div');
+        z.className = 'zeile';
+        const teile = [x.art, x.gemeinde, x.wunsch && `Zimmer mit ${x.wunsch}`, x.team && `Team ${x.team}`, r[i] && `Geschwisterrabatt ${euro(r[i])}`].filter(Boolean);
+        const name = document.createElement('strong');
+        name.textContent = x.name;
+        z.append(name, ...teile.map((t) => Object.assign(document.createElement('p'), { textContent: String(t) })), Object.assign(document.createElement('strong'), { textContent: euro(x.preis - r[i]) }));
+        return z;
+      }));
+    };
+
+    const pruefe = () => {
+      const felder = [...form.querySelectorAll<HTMLInputElement>(`[data-schritt="${schritt}"] :is(input, select, textarea)`)].filter((f) => f.willValidate);
+      const falsch = felder.filter((f) => !f.checkValidity() || (f.required && f.type !== 'checkbox' && !f.value.trim()));
+      felder.forEach((f) => (falsch.includes(f) ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid')));
+      fehler.hidden = falsch.length === 0;
+      if (!falsch.length) return true;
+      const nur = falsch[0];
+      fehler.textContent = nur.type === 'checkbox' ? 'Bitte bestätige noch die Teilnahmebedingungen.'
+        : falsch.length === 1 && nur.type === 'email' && nur.value ? 'Die E-Mail-Adresse ist nicht vollständig.'
+        : 'Bitte fülle die rot markierten Felder richtig aus.';
+      nur.focus();
+      return false;
+    };
+
+    $('#dazu').addEventListener('click', () => $('input', neu()).focus());
+    $('#zurueck').addEventListener('click', () => zeige(schritt - 1));
+    form.addEventListener('input', (e) => { (e.target as Element).removeAttribute('aria-invalid'); rechne(); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); if (pruefe()) zeige(schritt + 1); });
+    neu();
+  }
+</script>

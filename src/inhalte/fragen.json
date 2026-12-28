@@ -1,0 +1,25 @@
+[
+  { "gruppe": "Anmeldung & Zahlung", "fragen": [
+    { "f": "Wer kann mitkommen?", "a": "Alle ab 13 Jahren, nach oben gibt es keine Grenze. Das Programm ist für Jugendliche gemacht. Wer jünger ist, kommt am besten mit der eigenen Jugendgruppe." },
+    { "f": "Bis wann muss ich bezahlen?", "a": "Innerhalb von 14 Tagen nach deiner Anmeldung, per Überweisung." },
+    { "f": "Ich habe keine Bestätigung bekommen. Was jetzt?", "a": "Schau zuerst in deinen Spam-Ordner. Ist dort nichts, schreib uns eine E-Mail." },
+    { "f": "Ich habe bezahlt und trotzdem eine Erinnerung bekommen.", "a": "Schreib uns kurz per E-Mail, an welchem Tag du überwiesen hast." },
+    { "f": "In meinen Daten ist ein Fehler.", "a": "Schreib uns eine E-Mail, wir korrigieren das." },
+    { "f": "Kann ich mich wieder abmelden?", "a": "Ja, per E-Mail. Bis zum 30.11.2026 bekommst du dein Geld zurück, abzüglich 30 € Bearbeitungsgebühr. Danach ist keine Erstattung mehr möglich." }
+  ]},
+  { "gruppe": "Unter 18", "fragen": [
+    { "f": "Brauche ich eine Einverständniserklärung?", "a": "Ja, wenn du unter 18 bist. Schick sie am besten direkt nach der Anmeldung, spätestens Anfang Dezember. Ohne sie bekommst du beim Check-in keinen Schlüssel und kein Band." }
+  ]},
+  { "gruppe": "Anreise & Unterkunft", "fragen": [
+    { "f": "Wie komme ich hin?", "a": "Mit dem Auto: Vor Ort gibt es genug Parkplätze. Mit der Bahn: Fahr bis Blaubeuren und lass dich dort abholen. Einen Shuttle gibt es nicht." },
+    { "f": "Wann geht es los, wann ist Schluss?", "a": "Los geht es am 28.12.2026 um 18 Uhr mit dem Abendessen. Schluss ist am 01.01.2027 gegen 13 Uhr nach der letzten Session." },
+    { "f": "Was muss ich mitbringen?", "a": "Handtücher. Bettwäsche, Decken und Kissen liegen auf deinem Zimmer bereit, auch in der Gruppenunterkunft." },
+    { "f": "Wann erfahre ich mein Zimmer?", "a": "Beim Check-in. Bis dahin kann sich noch etwas ändern." }
+  ]},
+  { "gruppe": "Programm & Mitmachen", "fragen": [
+    { "f": "Was erwartet mich?", "a": "Gottesdienste, Talks, Freizeitprogramm und Aktionen am Abend. Der genaue Ablauf kommt einige Tage vor Beginn." },
+    { "f": "Kann ich mitarbeiten?", "a": "Ja. Wähl bei der Anmeldung einfach dein Team aus oder schreib uns." },
+    { "f": "Können wir einen Stand buchen?", "a": "Ja, die Plätze sind begrenzt. Schreib uns, wie groß der Stand sein soll und wie lange ihr ihn braucht: info@silvester-anmeldung.de" },
+    { "f": "Bin ich versichert?", "a": "Um deine Versicherung kümmerst du dich selbst. Die Konferenz haftet nicht für Personen- oder Sachschäden." }
+  ]}
+]

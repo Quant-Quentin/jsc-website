@@ -1,0 +1,115 @@
+---
+import { Image } from 'astro:assets';
+import Seite from '../layouts/Seite.astro';
+import Startbild from '../components/Startbild.astro';
+import Momente from '../components/Momente.astro';
+import Preis from '../components/Preis.astro';
+import hand from '../assets/hand.jpg';
+import k from '../inhalte/konferenz.json';
+import teilen from '../inhalte/teilen.json';
+import sprecher from '../inhalte/sprecher.json';
+import { url } from '../lib/url';
+import { zustand } from '../lib/zustand';
+---
+<Seite>
+  <Startbild />
+
+  <section class="block einladung">
+    <h2>Silvester, das dich <span class="akzent">wach</span> macht.</h2>
+    <p class="lesen">Fünf Tage in Blaubeuren mit Gottesdiensten, Talks, Freizeit und Aktionen bis in den Abend. Komm allein, mit Freunden oder mit deiner ganzen Jugend. Mitkommen können alle ab 13.</p>
+  </section>
+
+  {sprecher.length > 0 && (
+    <section class="block schwarz" aria-labelledby="sprecher">
+      <h2 id="sprecher">Sprecher & Bands</h2>
+      <ul class="sprecher">{sprecher.map((s: { name: string; rolle: string }) => <li><h3>{s.name}</h3><p>{s.rolle}</p></li>)}</ul>
+    </section>
+  )}
+
+  <section class="infos" id="infos" aria-labelledby="infos-titel">
+    <div class="preis rot">
+      <h2 id="infos-titel">Dabei sein ab</h2>
+      <p class="zahl plakat"><Preis /></p>
+      <p>Pro Person, mit Übernachtung und Essen. Geschwister zahlen weniger.</p>
+      <a class="knopf" href={zustand.ziel}>{zustand.knopf}</a>
+    </div>
+    <ul class="wege">
+      <li><a href={url('infos/#termine')}><h3>Termine</h3><p>{k.zeitraum}</p></a></li>
+      <li><a href={url('infos/#unterkunft')}><h3>Unterkunft</h3><p>Im Tagungszentrum oder in einem Hotel in der Nähe</p></a></li>
+      <li><a href={url('infos/#fragen')}><h3>Häufige Fragen</h3><p>Anreise, Bezahlen, unter 18, Mitbringen</p></a></li>
+      <li class="mehr"><a href={url('infos/')}><h3>Mehr Infos →</h3></a></li>
+    </ul>
+  </section>
+
+  <Momente />
+
+  <section class="dienen" aria-labelledby="dienen-titel">
+    <div class="text">
+      <h2 id="dienen-titel">Dienen</h2>
+      <p class="lesen">Die JSC lebt von Leuten, die mit anpacken: am Einlass, an der Technik, in der Küche, im Gebet. Such dir ein Team und sei dabei.</p>
+      <a class="knopf" href={url('dienen/')}>Teams ansehen</a>
+    </div>
+    <div class="bild"><Image src={hand} alt="Eine erhobene Hand in der Menge" widths={[600, 1000, 1484]} sizes="(max-width: 56rem) 100vw, 55vw" class="foto" /></div>
+  </section>
+
+  <section class="block" id="teilen" aria-labelledby="teilen-titel">
+    <h2 id="teilen-titel">Teilen</h2>
+    <p class="lesen intro">Lade deine Freunde und deine Gemeinde ein. Bild herunterladen und weiterschicken.</p>
+    {teilen.beispiel && <span class="beispiel">Beispiele aus den Designs 2026, eure fertigen Dateien folgen</span>}
+    <ul class="karten">
+      {teilen.dateien.map((d) => (
+        <li>
+          <a href={url(d.datei)} download aria-label={`${d.name} herunterladen`}>
+            <div class="vorschau"><img src={url(d.datei.replace('.png', '-klein.webp'))} alt="" width={d.b} height={d.h} loading="lazy" /></div>
+            <h3>{d.name}</h3>
+            <p>{d.info}</p>
+            <span class="plakat laden">Herunterladen</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</Seite>
+
+<style>
+  .einladung { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+  .einladung p { font-size: 1.1875rem; }
+  .einladung h2 { font-size: clamp(2.25rem, 6vw, 5.5rem); line-height: 1; }
+
+  .sprecher { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+
+  .infos { display: grid; grid-template-columns: 1fr 1fr; border-top: 3px solid; }
+  .preis { padding: clamp(2.5rem, 6vw, 5.5rem) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; }
+  .preis h2 { font-size: clamp(1.5rem, 2.6vw, 2.4rem); }
+  .zahl { font-size: clamp(3.75rem, 8.2vw, 8rem); line-height: 0.95; letter-spacing: 0.06em; white-space: nowrap; }
+  .preis .knopf { margin-top: 1rem; }
+  .wege { display: grid; }
+  .wege li + li { border-top: 3px solid var(--schwarz); }
+  .wege a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 7rem; padding: 1.4rem var(--rand) 1.2rem clamp(1.25rem, 4vw, 3.5rem); text-decoration: none; transition: background 0.2s, color 0.2s, padding 0.25s var(--hart); }
+  .wege a:hover { background: var(--rot); color: var(--weiss); padding-left: clamp(2rem, 5vw, 4.5rem); }
+  .mehr h3 { color: var(--rot); } .mehr a:hover h3 { color: inherit; }
+  .wege a:focus-visible { outline-offset: -6px; }
+
+  .dienen { display: grid; grid-template-columns: 1fr 1.2fr; }
+  .dienen .text { padding: var(--luft) clamp(1.25rem, 5vw, 5rem) var(--luft) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem; }
+  .dienen .bild { position: relative; min-height: 24rem; }
+  .dienen .bild :global(img) { position: absolute; inset: 0; object-position: 78% 50%; }
+
+  #teilen { border-top: 3px solid var(--schwarz); }
+  .intro { margin: 1rem 0; }
+  .karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
+  .karten a { display: block; text-decoration: none; }
+  .vorschau { aspect-ratio: 4 / 5; background: var(--schwarz); display: grid; place-items: center; padding: 1.25rem; margin-bottom: 1.1rem; transition: background 0.2s; }
+  .vorschau img { max-width: 100%; max-height: 100%; width: auto; height: auto; min-height: 0; object-fit: contain; }
+  .karten a:hover .vorschau { background: var(--rot); }
+  .laden { display: inline-block; margin-top: 0.5rem; font-size: 1.1rem; color: var(--rot); border-bottom: 3px solid; }
+
+  @media (max-width: 56rem) {
+    .einladung, .infos, .dienen { grid-template-columns: 1fr; }
+    .dienen .bild { order: -1; min-height: 17rem; }
+    .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .vorschau { padding: 0.75rem; }
+    .karten h3 { letter-spacing: 0.12em; }
+    .laden { font-size: 1rem; letter-spacing: 0.1em; }
+  }
+</style>
