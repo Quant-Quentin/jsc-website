@@ -10,7 +10,7 @@ const mitte = (y: number, h: number) => `M92.5 ${y}h11v${h}h-11z`;
 const block = `M0 0h196v${H}h-196z`;
 const zeichen: Record<string, [number, string]> = {
   '0': [196, block + mitte(72, 163)],
-  '1': [136, 'M0 0h136v307h-84v-203h-52z'],
+  '1': [92, 'M0 0h92v307h-92z'],
   '2': [196, block + links(98) + rechts(198)],
   '3': [196, block + links(98) + links(198)],
   '4': [196, 'M0 0h92.5v128h11v-128h92.5v307h-92.5v-97h-103.5z'],

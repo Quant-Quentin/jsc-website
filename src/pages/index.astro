@@ -17,7 +17,7 @@ import { zustand } from '../lib/zustand';
   <Startbild />
 
   <section class="block einladung">
-    <h2 class="riesig">Silvester, das dich <span class="akzent">wach</span> macht.</h2>
+    <h2 class="riesig">{['Silvester,', 'das', 'dich', 'wach', 'macht.'].map((w, i) => <><span class:list={['wort', { akzent: w === 'wach' }]} style={`--i:${i}`}>{w}</span>{' '}</>)}</h2>
     <p class="lesen">Fünf Tage in Blaubeuren mit Gottesdiensten, Talks, Freizeit und Aktionen bis in den Abend. Komm allein, mit Freunden oder mit deiner ganzen Jugend. Mitkommen können alle ab 13.</p>
   </section>
 
@@ -72,7 +72,16 @@ import { zustand } from '../lib/zustand';
 
 <style>
   .einladung { min-height: 82svh; display: grid; align-content: center; gap: clamp(2rem, 4vw, 4rem); }
-  .einladung p { font-size: clamp(1.125rem, 1.6vw, 1.625rem); line-height: 1.5; max-width: 46ch; justify-self: end; }
+  .einladung p { position: relative; z-index: 1; font-size: clamp(1.125rem, 1.6vw, 1.625rem); line-height: 1.5; max-width: 46ch; justify-self: end; }
+
+  /* Aufwachen: die Wörter gehen beim Scrollen nacheinander an, „wach“ zuletzt in Rot */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .einladung { view-timeline: --einladung; }
+      .wort { animation-name: wach; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: --einladung; animation-range: entry calc(38% + var(--i) * 11%) entry calc(58% + var(--i) * 11%); }
+      @keyframes wach { from { color: #5e5e5e; } }
+    }
+  }
 
   /* Zwei hohe Blöcke nebeneinander, die fast den Bildschirm füllen und bewusst Luft lassen */
   .infos { display: grid; grid-template-columns: 1fr 1fr; min-height: min(86svh, 62rem); }

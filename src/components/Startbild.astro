@@ -33,6 +33,7 @@ const bild = await getImage({ src: jesus, width: 2000, format: 'webp', quality: 
   .start { position: relative; display: grid; overflow: hidden; background: var(--schwarz); height: calc(100svh - var(--kopf) - 2rem); min-height: 34rem; max-height: 68rem;
     grid-template: 238fr 225fr 226fr 211fr / 277fr 240fr 415fr 199fr 249fr 220fr; }
   .hinten { position: absolute; inset: 0; }
+  .hinten::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent, var(--schwarz)); }
   .hinten img, .hinten video { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1) brightness(1.15); }
   .hinten img { object-position: 78% 50%; animation: fahrt 26s ease-in-out infinite alternate; }
   @keyframes fahrt { from { transform: scale(1.04); } to { transform: scale(1.22) translate(-3%, 2%); } }
@@ -52,10 +53,10 @@ const bild = await getImage({ src: jesus, width: 2000, format: 'webp', quality: 
   .los:focus-visible { outline-color: var(--schwarz); outline-offset: -6px; }
 
   /* Auftritt: Felder fahren hart ins Raster, danach öffnen sich die Schlitze */
-  .start :global(.feld) { animation: rein 0.6s var(--hart) backwards; animation-delay: var(--d, 0s); }
-  .start :global(.a1) { --d: 0.1s; } .start :global(.w) { --d: 0.2s; } .start :global(.a2) { --d: 0.3s; } .start :global(.k) { --d: 0.4s; } .start :global(.e) { --d: 0.5s; } .wann { --d: 0.25s; } .los { --d: 0.6s; }
+  .start :global(.feld) { animation: rein 0.95s var(--hart) backwards; animation-delay: var(--d, 0s); }
+  .start :global(.a1) { --d: 0.15s; } .start :global(.w) { --d: 0.32s; } .start :global(.a2) { --d: 0.5s; } .start :global(.k) { --d: 0.66s; } .start :global(.e) { --d: 0.8s; } .wann { --d: 0.4s; } .los { --d: 0.95s; }
   @keyframes rein { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
-  .start :global(.hoch), .start :global(.quer) { transform-box: fill-box; animation: auf 0.5s 0.95s var(--hart) backwards; }
+  .start :global(.hoch), .start :global(.quer) { transform-box: fill-box; animation: auf 0.8s 1.5s var(--hart) backwards; }
   .start :global(.quer) { transform-origin: right; animation-name: auf-quer; }
   @keyframes auf { from { transform: scaleY(0); } }
   @keyframes auf-quer { from { transform: scaleX(0); } }

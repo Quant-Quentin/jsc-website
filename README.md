@@ -14,7 +14,7 @@ Nach etwa einer Minute ist die Seite neu gebaut.
 | `fragen.json` | Häufige Fragen |
 | `teams.json` | Teams auf der Seite „Dienen“ |
 | `momente.json` | Bilder der Galerie, die Dateien liegen in `src/assets/` |
-| `lineup.json` | Sprecher und Bands mit Namen und Bild. Die Bilder (Hochformat 3:4) liegen in `src/assets/lineup/`. Eine leere Liste blendet den Block aus |
+| `lineup.json` | Sprecher und Bands mit Namen und Bild. Die Bilder liegen in `src/assets/lineup/`: Sprecher freigestellt mit durchsichtigem Hintergrund (540 x 525), Bands als Plakat (Hochformat 3:4). Eine leere Liste blendet den Block aus |
 | `teilen.json` | Dateien zum Herunterladen, sie liegen in `public/teilen/`. Zu jeder PNG gehört eine Vorschau mit der Endung `-klein.webp` |
 | `hotels.json` | Hotels in der Nähe |
 
