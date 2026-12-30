@@ -15,29 +15,32 @@ import { zustand } from '../lib/zustand';
   <Startbild />
 
   <section class="block einladung">
-    <h2>Silvester, das dich <span class="akzent">wach</span> macht.</h2>
+    <h2 class="riesig">Silvester, das dich <span class="akzent">wach</span> macht.</h2>
     <p class="lesen">Fünf Tage in Blaubeuren mit Gottesdiensten, Talks, Freizeit und Aktionen bis in den Abend. Komm allein, mit Freunden oder mit deiner ganzen Jugend. Mitkommen können alle ab 13.</p>
   </section>
 
   {sprecher.length > 0 && (
     <section class="block" aria-labelledby="sprecher">
-      <h2 id="sprecher">Sprecher & Bands</h2>
+      <h2 id="sprecher" class="riesig">Sprecher & Bands</h2>
       <ul class="sprecher">{sprecher.map((s: { name: string; rolle: string }) => <li><h3>{s.name}</h3><p>{s.rolle}</p></li>)}</ul>
     </section>
   )}
 
-  <section class="infos" id="infos" aria-labelledby="infos-titel">
-    <div class="preis rot">
-      <h2 id="infos-titel">Dabei sein ab</h2>
-      <p class="zahl plakat"><Preis /></p>
+  <section class="preis rot" id="infos" aria-labelledby="infos-titel">
+    <h2 id="infos-titel">Dabei sein ab</h2>
+    <p class="zahl"><Preis /></p>
+    <div class="unten">
       <p>Pro Person, mit Übernachtung und Essen. Geschwister zahlen weniger.</p>
       <a class="knopf" href={zustand.ziel}>{zustand.knopf}</a>
     </div>
+  </section>
+
+  <section class="block" aria-label="Infos">
     <ul class="wege">
       <li><a href={url('infos/#termine')}><h3>Termine</h3><p>{k.zeitraum}</p></a></li>
       <li><a href={url('infos/#unterkunft')}><h3>Unterkunft</h3><p>Im Tagungszentrum oder in einem Hotel in der Nähe</p></a></li>
       <li><a href={url('infos/#fragen')}><h3>Häufige Fragen</h3><p>Anreise, Bezahlen, unter 18, Mitbringen</p></a></li>
-      <li class="mehr"><a href={url('infos/')}><h3>Mehr Infos →</h3></a></li>
+      <li><a href={url('infos/')}><h3>Mehr Infos</h3></a></li>
     </ul>
   </section>
 
@@ -45,7 +48,7 @@ import { zustand } from '../lib/zustand';
 
   <section class="dienen" aria-labelledby="dienen-titel">
     <div class="text">
-      <h2 id="dienen-titel">Dienen</h2>
+      <h2 id="dienen-titel" class="riesig">Dienen</h2>
       <p class="lesen">Die JSC lebt von Leuten, die mit anpacken: am Einlass, an der Technik, in der Küche, im Gebet. Such dir ein Team und sei dabei.</p>
       <a class="knopf" href={url('dienen/')}>Teams ansehen</a>
     </div>
@@ -53,7 +56,7 @@ import { zustand } from '../lib/zustand';
   </section>
 
   <section class="block" id="teilen" aria-labelledby="teilen-titel">
-    <h2 id="teilen-titel">Teilen</h2>
+    <h2 id="teilen-titel" class="riesig">Teilen</h2>
     <p class="lesen intro">Lade deine Freunde und deine Gemeinde ein. Bild herunterladen und weiterschicken.</p>
     {teilen.beispiel && <span class="beispiel">Beispiele aus den Designs 2026, eure fertigen Dateien folgen</span>}
     <ul class="karten">
@@ -72,30 +75,32 @@ import { zustand } from '../lib/zustand';
 </Seite>
 
 <style>
-  .einladung { display: grid; grid-template-columns: 1.5fr 1fr; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
-  .einladung p { font-size: 1.1875rem; }
-  .einladung h2 { font-size: clamp(2.2rem, 5.6vw, 5.25rem); line-height: 0.98; }
+  .einladung { min-height: 82svh; display: grid; align-content: center; gap: clamp(2rem, 4vw, 4rem); }
+  .einladung p { font-size: clamp(1.125rem, 1.6vw, 1.625rem); line-height: 1.5; max-width: 46ch; justify-self: end; }
 
   .sprecher { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
 
-  .infos { display: grid; grid-template-columns: 1fr 1fr; border-block: var(--linie); }
-  .preis { padding: clamp(2.5rem, 6vw, 5.5rem) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1rem; }
-  .preis h2 { font-size: clamp(1.25rem, 2vw, 1.9rem); }
-  .zahl { font-size: clamp(3rem, 6.2vw, 6rem); font-weight: 900; line-height: 1; letter-spacing: -0.03em; white-space: nowrap; }
-  .preis .knopf { margin-top: 1rem; }
-  .wege { display: grid; }
-  .wege li + li { border-top: var(--linie); }
-  .wege a { display: flex; flex-direction: column; justify-content: center; height: 100%; min-height: 7rem; padding: 1.4rem var(--rand) 1.2rem clamp(1.25rem, 4vw, 3.5rem); text-decoration: none; transition: background 0.2s, color 0.2s, padding 0.25s var(--hart); }
-  .wege a:hover { background: var(--rot); color: var(--weiss); padding-left: clamp(2rem, 5vw, 4.5rem); }
-  .mehr a { background: var(--weiss); color: var(--schwarz); }
-  .wege a:focus-visible { outline-offset: -6px; }
+  /* Preis: füllt fast den Bildschirm, oben oder unten bleibt ein Streifen vom Nachbarn sichtbar */
+  .preis { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(2.5rem, 5vw, 5rem) var(--rand); }
+  .preis { min-height: min(80svh, 60rem); }
+  .preis h2 { font-size: clamp(1.7rem, 3.4vw, 3.5rem); }
+  .zahl { font-size: clamp(3.75rem, 18.8vw, 25rem); font-weight: 900; font-stretch: 105%; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap; }
+  .unten { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
+  .preis .unten p { font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.45; max-width: 34ch; }
+  .unten .knopf { min-height: 4.25rem; padding-inline: 2.25rem; font-size: 1.125rem; }
 
-  .dienen { display: grid; grid-template-columns: 1fr 1.2fr; }
+  .wege li + li { border-top: var(--linie); }
+  .wege a { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.35rem 2rem; align-items: center; padding: clamp(1.75rem, 3vw, 3rem) 0; text-decoration: none; transition: background 0.2s, padding 0.25s var(--hart); }
+  .wege h3 { font-size: clamp(1.5rem, 3vw, 3rem); font-weight: 900; }
+  .wege p { font-size: 1.125rem; }
+  .wege a::after { content: '→'; font-size: 2rem; grid-column: 3; }
+  .wege a:hover { background: var(--rot); padding-inline: 1.75rem; }
+
+  .dienen { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 82svh; margin-top: var(--luft); }
   .dienen .text { padding: var(--luft) clamp(1.25rem, 5vw, 5rem) var(--luft) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem; }
   .dienen .bild { position: relative; min-height: 24rem; }
   .dienen .bild :global(img) { position: absolute; inset: 0; object-position: 78% 50%; }
 
-  #teilen { border-top: var(--linie); }
   .intro { margin: 1rem 0; }
   .karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
   .karten a { display: block; text-decoration: none; }
@@ -105,8 +110,11 @@ import { zustand } from '../lib/zustand';
   .laden { display: inline-block; margin-top: 0.5rem; font-size: 0.95rem; border-bottom: 3px solid var(--rot); }
 
   @media (max-width: 56rem) {
-    .einladung, .infos, .dienen { grid-template-columns: 1fr; }
-    .dienen .bild { order: -1; min-height: 17rem; }
+    .dienen { grid-template-columns: 1fr; }
+    .einladung { min-height: 70svh; } .einladung p { justify-self: start; }
+    .zahl { font-stretch: 88%; font-size: 22vw; } .preis { min-height: 74svh; }
+    .wege a { grid-template-columns: 1fr auto; } .wege p { grid-area: 2 / 1; } .wege a::after { grid-area: 1 / 2 / 3 / 3; }
+    .dienen .bild { order: -1; min-height: 46svh; }
     .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .vorschau { padding: 0.75rem; }
   }
