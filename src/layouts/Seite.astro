@@ -20,6 +20,7 @@ const stufe = aktuelleStufe(preise.stufen, heute(heuteInDeutschland()));
     <meta name="description" content={beschreibung} />
     {k.testversion && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#000000" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
   </head>
   <body>
@@ -27,6 +28,14 @@ const stufe = aktuelleStufe(preise.stufen, heute(heuteInDeutschland()));
     <Kopf />
     <main><slot /></main>
     <Fuss />
+    <script>
+      const waechter = new IntersectionObserver((e) => e.forEach((x) => {
+        if (!x.isIntersecting) return;
+        x.target.classList.add('da');
+        waechter.unobserve(x.target);
+      }), { rootMargin: '0px 0px -12% 0px' });
+      document.querySelectorAll('[data-rein]').forEach((x) => waechter.observe(x));
+    </script>
     {!k.testversion && (
       <script>
         import preise from '../inhalte/preise.json';

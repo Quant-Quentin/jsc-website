@@ -12,27 +12,27 @@ import { zustand } from '../lib/zustand';
 ---
 <Seite titel="Infos">
   <div class="titelbild">
-    <div class="bild"><Image src={taube} alt="" widths={[700, 1063]} sizes="100vw" class="foto" loading="eager" /></div>
+    <div class="bild fenster"><Image src={taube} alt="" widths={[700, 1063]} sizes="100vw" class="foto" loading="eager" /></div>
     <div class="text"><h1>Infos</h1></div>
   </div>
 
   <section id="termine" class="termine" aria-label="Termine">
-    <div class="hell"><h2>Los geht’s</h2><p class="plakat">Mo, 28.12.2026, 18 Uhr</p><p>Mit dem Abendessen</p></div>
-    <div class="rot"><h2>Schluss</h2><p class="plakat">Fr, 01.01.2027, 13 Uhr</p><p>Ungefähr, nach der letzten Session</p></div>
+    <div class="hell"><h2 data-rein>Los geht’s</h2><p class="plakat">Mo, 28.12.2026, 18 Uhr</p><p>Mit dem Abendessen</p></div>
+    <div class="rot"><h2 data-rein>Schluss</h2><p class="plakat">Fr, 01.01.2027, 13 Uhr</p><p>Ungefähr, nach der letzten Session</p></div>
   </section>
 
   <section class="haus" aria-labelledby="haus">
     <div class="text">
-      <h2 id="haus">Tagungs&shy;zentrum Blaubeuren</h2>
+      <h2 id="haus" data-rein>Tagungs&shy;zentrum Blaubeuren</h2>
       <p class="lesen">Ein großer Saal, viel Platz fürs Programm und Zimmer direkt vor Ort, im Süden Deutschlands. Du schläfst im Doppelzimmer, im Mehrbettzimmer oder in der Gruppenunterkunft.</p>
       <p class="plakat">{k.haus.strasse}<br />{k.haus.ort}</p>
       <a class="knopf" href={k.haus.karte}>Route in Google Maps</a>
     </div>
-    <div class="bild"><Image src={textur} alt="" widths={[872]} sizes="50vw" class="foto" /><span class="beispiel">Hier kommt ein Foto vom Haus hin</span></div>
+    <div class="bild fenster"><Image src={textur} alt="" widths={[872]} sizes="50vw" class="foto" /><span class="beispiel">Hier kommt ein Foto vom Haus hin</span></div>
   </section>
 
   <section class="block" id="preise" aria-labelledby="preise-titel">
-    <h2 id="preise-titel">Preise</h2>
+    <h2 id="preise-titel" data-rein>Preise</h2>
     <p class="lesen">Pro Person. Hervorgehoben ist der Preis, der gerade gilt.</p>
     <table>
       <thead><tr><th scope="col">Unterkunft</th>{preise.stufen.map((s, i) => <th scope="col" data-spalte={i}>{s.name}<small>{s.hinweis}</small></th>)}</tr></thead>
@@ -51,13 +51,13 @@ import { zustand } from '../lib/zustand';
   </section>
 
   <section class="block unterkunft" id="unterkunft" aria-labelledby="hotels">
-    <h2 id="hotels">Lieber im Hotel?</h2>
+    <h2 id="hotels" data-rein>Lieber im Hotel?</h2>
     <p class="lesen">Du kannst auch außerhalb schlafen und nur die Konferenz mit Essen buchen. Diese Häuser sind in der Nähe:</p>
     <ul>{hotels.map((h) => <li><h3>{h.name}</h3><p>{h.adresse}</p></li>)}</ul>
   </section>
 
   <section class="block" id="fragen" aria-labelledby="fragen-titel">
-    <h2 id="fragen-titel">Häufige Fragen</h2>
+    <h2 id="fragen-titel" data-rein>Häufige Fragen</h2>
     {fragen.map((g) => (
       <div class="gruppe">
         <h3 class="akzent">{g.gruppe}</h3>
@@ -67,7 +67,7 @@ import { zustand } from '../lib/zustand';
     <p class="lesen">Noch etwas offen? Schreib uns: <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a></p>
   </section>
 
-  <section class="ende rot"><h2>Bist du dabei?</h2><a class="knopf" href={zustand.ziel}>{zustand.knopf}</a></section>
+  <section class="ende rot"><h2 data-rein>Bist du dabei?</h2><a class="knopf" href={zustand.ziel}>{zustand.knopf}</a></section>
 </Seite>
 
 <style>
@@ -95,7 +95,6 @@ import { zustand } from '../lib/zustand';
   .akzent { font-size: 1.25rem; }
   .hinweise li::before { content: '//'; position: absolute; left: 0; color: var(--rot); font-weight: 600; }
 
-  .unterkunft { border-block: var(--linie); }
   .unterkunft h2 + p { margin-top: 1rem; }
   .unterkunft ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-top: 2.5rem; }
   .unterkunft h3 { padding-top: 1rem; border-top: 3px solid var(--rot); }
