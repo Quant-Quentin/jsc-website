@@ -5,8 +5,10 @@ import Startbild from '../components/Startbild.astro';
 import Momente from '../components/Momente.astro';
 import Pfeil from '../components/Pfeil.astro';
 import Preis from '../components/Preis.astro';
+import '@fontsource/protest-revolution/latin-400.css';
 import hand from '../assets/hand.jpg';
 import k from '../inhalte/konferenz.json';
+import preise from '../inhalte/preise.json';
 import teilen from '../inhalte/teilen.json';
 import sprecher from '../inhalte/sprecher.json';
 import { url } from '../lib/url';
@@ -27,21 +29,20 @@ import { zustand } from '../lib/zustand';
     </section>
   )}
 
-  <section class="preis rot" id="infos" aria-labelledby="infos-titel">
-    <h2 id="infos-titel">Dabei sein ab</h2>
-    <p class="zahl"><Preis /></p>
-    <div class="unten">
-      <p>Pro Person, mit Übernachtung und Essen. Geschwister zahlen weniger.</p>
-      <a class="knopf" href={zustand.ziel}>{zustand.knopf}</a>
+  <section class="infos" id="infos" aria-labelledby="infos-titel">
+    <div class="preis rot">
+      <h2 id="infos-titel">Dabei sein ab</h2>
+      <p class="zahl"><Preis kurz /></p>
+      <div class="unten">
+        <p>{preise.stufen.map((s, i) => <span data-s={i}>{s.name}: <Preis stufe={i} /> pro Person{s.bis && ` ${s.hinweis}`}, mit Übernachtung und Essen.</span>)} Geschwister zahlen weniger.</p>
+        <a class="knopf" href={zustand.ziel}>{zustand.knopf}</a>
+      </div>
     </div>
-  </section>
-
-  <section class="block" aria-label="Infos">
     <ul class="wege">
       <li><a href={url('infos/#termine')}><h3>Termine</h3><p>{k.zeitraum}</p><Pfeil /></a></li>
       <li><a href={url('infos/#unterkunft')}><h3>Unterkunft</h3><p>Im Tagungszentrum oder in einem Hotel in der Nähe</p><Pfeil /></a></li>
       <li><a href={url('infos/#fragen')}><h3>Häufige Fragen</h3><p>Anreise, Bezahlen, unter 18, Mitbringen</p><Pfeil /></a></li>
-      <li><a href={url('infos/')}><h3>Mehr Infos</h3><Pfeil /></a></li>
+      <li class="mehr"><a href={url('infos/')}><h3>Mehr Infos</h3><Pfeil /></a></li>
     </ul>
   </section>
 
@@ -81,21 +82,27 @@ import { zustand } from '../lib/zustand';
 
   .sprecher { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
 
-  /* Preis: füllt fast den Bildschirm, oben oder unten bleibt ein Streifen vom Nachbarn sichtbar */
-  .preis { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(2.5rem, 5vw, 5rem) var(--rand); }
-  .preis { min-height: min(80svh, 60rem); }
-  .preis h2 { font-size: clamp(1.7rem, 3.4vw, 3.5rem); }
-  .zahl { font-size: clamp(3.75rem, 18.8vw, 25rem); font-weight: 900; font-stretch: 105%; line-height: 0.9; letter-spacing: -0.04em; white-space: nowrap; }
-  .unten { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; }
-  .preis .unten p { font-size: clamp(1.0625rem, 1.5vw, 1.5rem); line-height: 1.45; max-width: 34ch; }
-  .unten .knopf { min-height: 4.25rem; padding-inline: 2.25rem; font-size: 1.125rem; }
+  /* Zwei hohe Blöcke nebeneinander, die fast den Bildschirm füllen und bewusst Luft lassen */
+  .infos { display: grid; grid-template-columns: 1fr 1fr; min-height: min(86svh, 62rem); }
+  .preis { display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(2.25rem, 4vw, 4rem) clamp(1.5rem, 3.5vw, 3.5rem) clamp(2.25rem, 4vw, 4rem) var(--rand); min-width: 0; }
+  .preis h2 { font-size: clamp(1.7rem, 2.6vw, 2.75rem); }
+  /* Gepinselt wie der Schriftzug im Logo, die einzige Stelle mit dieser Schrift */
+  .zahl { font: 400 clamp(8rem, 17vw, 19rem)/0.9 'Protest Revolution', var(--schrift); white-space: nowrap; word-spacing: -0.14em; transform: rotate(-4deg); transform-origin: left center; }
+  .unten { display: grid; gap: 1.75rem; justify-items: start; }
+  .unten p { font-size: clamp(1.0625rem, 1.25vw, 1.25rem); line-height: 1.5; max-width: 36ch; }
 
+  .wege { display: grid; grid-auto-rows: 1fr; }
   .wege li + li { border-top: var(--linie); }
-  .wege a { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.35rem 2rem; align-items: center; padding: clamp(1.75rem, 3vw, 3rem) 0; text-decoration: none; transition: background 0.2s, padding 0.25s var(--hart); }
-  .wege h3 { font-size: clamp(1.5rem, 3vw, 3rem); font-weight: 900; }
-  .wege p { font-size: 1.125rem; }
-  .wege :global(.pfeil) { grid-column: 3; width: 2rem; height: 2rem; }
-  .wege a:hover { background: var(--rot); padding-inline: 1.75rem; }
+  .wege .mehr { border: 0; }
+  .wege a { display: grid; grid-template-columns: 1fr auto; align-content: center; align-items: center; gap: 0.5rem 1.5rem; height: 100%; min-height: 8rem; padding: 1.5rem var(--rand) 1.5rem clamp(1.5rem, 3.5vw, 3.5rem); text-decoration: none; transition: background 0.2s, color 0.2s, padding 0.25s var(--hart); }
+  .wege h3 { font-size: clamp(1.4rem, 2.2vw, 2.25rem); font-weight: 900; }
+  .wege p { font-size: 1.125rem; grid-area: 2 / 1; }
+  .wege :global(.pfeil) { width: 2rem; height: 2rem; grid-column: 2; }
+  .wege p + :global(.pfeil) { grid-row: 1 / 3; }
+  .mehr a { background: var(--weiss); color: var(--schwarz); }
+  .wege a:hover { background: var(--rot); color: var(--weiss); padding-left: clamp(2rem, 4.5vw, 4.5rem); }
+  .wege a:focus-visible { outline-offset: -6px; }
+  .mehr a:focus-visible { outline-color: var(--schwarz); }
 
   .dienen { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 82svh; margin-top: var(--luft); }
   .dienen .text { padding: var(--luft) clamp(1.25rem, 5vw, 5rem) var(--luft) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem; }
@@ -113,8 +120,9 @@ import { zustand } from '../lib/zustand';
   @media (max-width: 56rem) {
     .dienen { grid-template-columns: 1fr; }
     .einladung { min-height: 70svh; } .einladung p { justify-self: start; }
-    .zahl { font-stretch: 88%; font-size: 22vw; } .preis { min-height: 74svh; }
-    .wege a { grid-template-columns: 1fr auto; } .wege p { grid-area: 2 / 1; } .wege :global(.pfeil) { grid-area: 1 / 2 / 3 / 3; }
+    .infos { grid-template-columns: 1fr; min-height: 0; }
+    .preis { min-height: 66svh; padding-inline: var(--rand); } .zahl { font-size: clamp(6rem, 38vw, 15rem); }
+    .wege a { padding-left: var(--rand); min-height: 8.5rem; }
     .dienen .bild { order: -1; min-height: 46svh; }
     .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .vorschau { padding: 0.75rem; }
