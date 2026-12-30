@@ -13,7 +13,6 @@
   },
   "dependencies": {
     "@fontsource-variable/anybody": "^6.0.1",
-    "@fontsource/protest-revolution": "^6.0.1",
     "astro": "^7.5.3",
     "sharp": "^0.35.6"
   }

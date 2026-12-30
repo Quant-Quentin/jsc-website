@@ -1,0 +1,17 @@
+{
+  "sprecher": [
+    { "name": "David Schneider", "bild": "david-schneider.jpg" },
+    { "name": "Rachelle Dogbe-Ameha", "bild": "rachelle-dogbe-ameha.jpg" },
+    { "name": "Lukas & Marie Bischoff", "bild": "lukas-marie-bischoff.jpg" },
+    { "name": "Samy Schneider", "bild": "samy-schneider.jpg" },
+    { "name": "Joni Sessler", "bild": "joni-sessler.jpg" },
+    { "name": "Theo Ehemann", "bild": "theo-ehemann.jpg" },
+    { "name": "Lukas Schneider", "bild": "lukas-schneider.jpg" },
+    { "name": "Tommy Maurer", "bild": "tommy-maurer.jpg" }
+  ],
+  "bands": [
+    { "name": "404 Collective", "bild": "404-collective.jpg" },
+    { "name": "Basement Vibes", "bild": "basement-vibes.jpg" },
+    { "name": "Ecclesia Worship", "bild": "ecclesia-worship.jpg" }
+  ]
+}

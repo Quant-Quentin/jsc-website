@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import taube from '../assets/taube.jpg';
-import textur from '../assets/textur.jpg';
+import haus from '../assets/tagungszentrum.jpg';
 import k from '../inhalte/konferenz.json';
 import preise from '../inhalte/preise.json';
 import hotels from '../inhalte/hotels.json';
@@ -28,7 +28,7 @@ import { zustand } from '../lib/zustand';
       <p class="plakat">{k.haus.strasse}<br />{k.haus.ort}</p>
       <a class="knopf" href={k.haus.karte}>Route in Google Maps</a>
     </div>
-    <div class="bild"><Image src={textur} alt="" widths={[872]} sizes="50vw" class="foto" /><span class="beispiel">Hier kommt ein Foto vom Haus hin</span></div>
+    <div class="bild"><Image src={haus} alt="Das Tagungszentrum Blaubeuren von oben, mit Saal, Gästehäusern und Sportplatz" widths={[700, 1100, 1547]} sizes="(max-width: 56rem) 100vw, 50vw" class="foto" /></div>
   </section>
 
   <section class="block" id="preise" aria-labelledby="preise-titel">
@@ -80,7 +80,6 @@ import { zustand } from '../lib/zustand';
   .haus h2 { hyphens: manual; }
   .haus .bild { position: relative; min-height: 18rem; }
   .haus .bild :global(img) { position: absolute; inset: 0; }
-  .haus .beispiel { position: absolute; left: 1rem; bottom: 1rem; }
 
   table { width: 100%; border-collapse: collapse; margin: 2.5rem 0; font-variant-numeric: tabular-nums; }
   th, td { text-align: left; padding: 1.1rem 1rem 0.95rem; border-bottom: var(--linie); vertical-align: middle; }

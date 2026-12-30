@@ -1,14 +1,16 @@
 ---
 import preise from '../inhalte/preise.json';
 import { euro } from '../lib/preise';
+import AwakeZahl from './AwakeZahl.astro';
 /**
  * Günstigster Preis mit Übernachtung. Ohne Angabe: der Preis der gerade gültigen Stufe.
- * kurz: ohne Cent (199 €). Der genaue Preis muss dann in der Nähe stehen.
+ * gross: als AWAKE-Schriftzug ohne Cent (199 €). Der genaue Preis muss dann in der Nähe stehen.
  */
-interface Props { kurz?: boolean; stufe?: number }
-const { kurz, stufe } = Astro.props;
+interface Props { gross?: boolean; stufe?: number }
+const { gross, stufe } = Astro.props;
 const mitBett = preise.kategorien.filter((k) => k.id !== 'ohne');
 const ab = preise.stufen.map((_, i) => Math.min(...mitBett.map((k) => k.preise[i])));
-const text = (p: number) => (kurz ? `${Math.floor(p)}\u00a0€` : euro(p));
 ---
-{stufe === undefined ? ab.map((p, i) => <span data-s={i}>{text(p)}</span>) : text(ab[stufe])}
+{stufe === undefined
+  ? ab.map((p, i) => <span data-s={i}>{gross ? <AwakeZahl text={`${Math.floor(p)} €`} /> : euro(p)}</span>)
+  : euro(ab[stufe])}

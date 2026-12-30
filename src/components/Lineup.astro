@@ -1,0 +1,45 @@
+---
+// Sprecher und Bands als Plakatwand: Bild an Bild ohne Lücke, die Namen stehen darunter.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import lineup from '../inhalte/lineup.json';
+const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/lineup/*.{jpg,jpeg,png,webp}', { eager: true });
+const teile = [
+  { id: 'sprecher', titel: 'Sprecher', liste: lineup.sprecher, sizes: '(max-width: 56rem) 50vw, 25vw' },
+  { id: 'bands', titel: 'Worship', liste: lineup.bands, sizes: '(max-width: 40rem) 100vw, 33vw' },
+].filter((t) => t.liste.length > 0);
+---
+{teile.map((t) => (
+  <section id={t.id} aria-labelledby={`${t.id}-titel`}>
+    <h2 id={`${t.id}-titel`} class="riesig">{t.titel}</h2>
+    <ul class={t.id}>
+      {t.liste.map((x) => (
+        <li>
+          <Image src={dateien[`../assets/lineup/${x.bild}`].default} alt="" widths={[390, 780]} sizes={t.sizes} />
+          <h3>{x.name}</h3>
+        </li>
+      ))}
+    </ul>
+  </section>
+))}
+
+<style>
+  section { padding-top: var(--luft); }
+  #bands, #sprecher:not(:has(+ #bands)) { padding-bottom: var(--luft); }
+  h2 { padding: 0 var(--rand); margin-bottom: clamp(2rem, 4vw, 4rem); }
+  ul { display: grid; row-gap: clamp(2rem, 4vw, 4rem); }
+  .sprecher { grid-template-columns: repeat(4, 1fr); }
+  .bands { grid-template-columns: repeat(3, 1fr); }
+  li :global(img) { width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+  h3 { padding: 1.1rem 1rem 0 1.25rem; font-size: clamp(1.1rem, 1.7vw, 1.75rem); font-weight: 900; line-height: 1.1; text-wrap: balance; }
+  li:first-child h3, .sprecher li:nth-child(4n + 1) h3 { padding-left: var(--rand); }
+  @media (max-width: 56rem) {
+    .sprecher { grid-template-columns: 1fr 1fr; }
+    .sprecher li h3, .sprecher li:nth-child(4n + 1) h3 { padding: 0.85rem 0.5rem 0 0.9rem; font-size: clamp(1rem, 4.6vw, 1.5rem); }
+    .sprecher li:nth-child(odd) h3 { padding-left: var(--rand); }
+  }
+  @media (max-width: 40rem) {
+    .bands { grid-template-columns: 1fr; }
+    .bands li h3 { padding-left: var(--rand); font-size: 1.5rem; }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+// Ziffern im Stil des AWAKE-Schriftzugs (siehe Buchstabe.astro): volle Blöcke, die nur feine Schlitze zu Zeichen machen.
+interface Props { text: string }
+const { text } = Astro.props;
+const H = 307;
+const SCHLITZ = 11;
+const links = (y: number) => `M0 ${y}h118v11h-118z`;
+const rechts = (y: number) => `M78 ${y}h118v11h-118z`;
+const mitte = (y: number, h: number) => `M92.5 ${y}h11v${h}h-11z`;
+const block = `M0 0h196v${H}h-196z`;
+const zeichen: Record<string, [number, string]> = {
+  '0': [196, block + mitte(72, 163)],
+  '1': [136, 'M0 0h136v307h-84v-203h-52z'],
+  '2': [196, block + links(98) + rechts(198)],
+  '3': [196, block + links(98) + links(198)],
+  '4': [196, 'M0 0h92.5v128h11v-128h92.5v307h-92.5v-97h-103.5z'],
+  '5': [196, block + rechts(98) + links(198)],
+  '6': [196, block + rechts(98) + mitte(176, 62)],
+  '7': [196, 'M0 0h196v307h-92v-209h-104z'],
+  '8': [196, block + mitte(62, 62) + mitte(183, 62)],
+  '9': [196, block + mitte(69, 62) + links(198)],
+  '€': [226, 'M30 0h196v90h-116v11h80v47h-80v11h80v47h-80v11h116v90h-196v-101h-30v-47h30v-11h-30v-47h30z'],
+};
+let x = 0;
+const teile = [...text].flatMap((z) => {
+  if (!zeichen[z]) { x += SCHLITZ * 1.5; return []; }
+  const [b, d] = zeichen[z];
+  const teil = { x, d };
+  x += b + SCHLITZ;
+  return [teil];
+});
+---
+<span class="nur-vorlesen">{text}</span>
+<svg viewBox={`0 0 ${x - SCHLITZ} ${H}`} fill="currentColor" fill-rule="evenodd" aria-hidden="true">{teile.map((t) => <path transform={`translate(${t.x} 0)`} d={t.d} />)}</svg>
