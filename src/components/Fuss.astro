@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import k from '../inhalte/konferenz.json';
+import { url } from '../lib/url';
 ---
 <footer>
   <div class="oben">
@@ -9,7 +10,7 @@ import k from '../inhalte/konferenz.json';
     <ul class="plakat">{Object.entries(k.social).map(([n, l]) => <li><a href={l}>{n}</a></li>)}</ul>
     <p class="post"><a href={`mailto:${k.kontakt}`}>{k.kontakt}</a></p>
   </div>
-  <ul class="recht">{Object.entries(k.rechtliches).map(([n, l]) => <li><a href={l}>{n}</a></li>)}</ul>
+  <ul class="recht">{Object.entries(k.rechtliches).map(([n, l]) => <li><a href={url(l)} download={l.endsWith('.pdf') || undefined}>{n}</a></li>)}</ul>
 </footer>
 
 <style>

@@ -25,11 +25,25 @@
     "Facebook": "https://www.facebook.com/jesussavesconference/",
     "YouTube": "https://www.youtube.com/channel/UC0y5qWHIWWnLWA7IVHEkpZw"
   },
+  "verein": {
+    "name": "Ecclesia Youth e.V.",
+    "strasse": "Buchenstraße 4",
+    "ort": "86495 Eurasburg",
+    "kontakt": "info@ecclesia-jugend.de",
+    "partner": "Youth Alive Deutschland",
+    "buero": { "name": "Ecclesia Jugendbüro", "strasse": "Otto-Schrimpff-Str. 4", "ort": "91154 Roth" }
+  },
+  "bank": {
+    "empfaenger": "Ecclesia Youth",
+    "iban": "DE07 7205 0000 0252 2416 74",
+    "bic": "AUGSDE77XXX",
+    "zweck": "Silvester 2026 - Silvesterkonferenz"
+  },
   "rechtliches": {
-    "Einverständniserklärung": "https://silvester-anmeldung.de/einverstaendniserklaerung",
-    "Teilnahmebedingungen": "https://silvester-anmeldung.de/teilnahmebedingungen",
-    "Bankverbindung": "https://silvester-anmeldung.de/bankverbindung",
-    "Datenschutz": "https://silvester-anmeldung.de/datenschutz",
-    "Impressum": "https://silvester-anmeldung.de/impressum"
+    "Einverständniserklärung": "downloads/Einverstaendniserklaerung_2026-27.pdf",
+    "Teilnahmebedingungen": "teilnahmebedingungen/",
+    "Bankverbindung": "bankverbindung/",
+    "Datenschutz": "datenschutz/",
+    "Impressum": "impressum/"
   }
 }

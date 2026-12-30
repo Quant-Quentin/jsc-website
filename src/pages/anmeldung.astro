@@ -1,5 +1,6 @@
 ---
 import Seite from '../layouts/Seite.astro';
+import { url } from '../lib/url';
 import k from '../inhalte/konferenz.json';
 import preise from '../inhalte/preise.json';
 import teams from '../inhalte/teams.json';
@@ -43,7 +44,7 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
               <label>Name<input name="elternname" autocomplete="off" required /></label>
               <label>Telefon<input type="tel" name="elterntelefon" autocomplete="off" required /></label>
             </div>
-            <p>Die <a href={k.rechtliches['Einverständniserklärung']} target="_blank" rel="noopener">Einverständniserklärung</a> schickst du uns unterschrieben, spätestens Anfang Dezember.</p>
+            <p>Die <a href={url(k.rechtliches['Einverständniserklärung'])} download>Einverständniserklärung</a> schickst du uns unterschrieben, spätestens Anfang Dezember.</p>
           </fieldset>
           <label>Möchtest du uns noch etwas sagen? <small>Freiwillig</small><textarea name="nachricht" rows="3"></textarea></label>
         </section>
@@ -51,7 +52,7 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
         <section data-schritt="2" hidden>
           <h2 tabindex="-1">Stimmt alles?</h2>
           <div id="uebersicht"></div>
-          <label class="haken"><input type="checkbox" name="bedingungen" required /><span>Ich habe die <a href={k.rechtliches.Teilnahmebedingungen} target="_blank" rel="noopener">Teilnahmebedingungen</a> und die <a href={k.rechtliches.Datenschutz} target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
+          <label class="haken"><input type="checkbox" name="bedingungen" required /><span>Ich habe die <a href={url(k.rechtliches.Teilnahmebedingungen)} target="_blank" rel="noopener">Teilnahmebedingungen</a> und die <a href={url(k.rechtliches.Datenschutz)} target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen und bin einverstanden.</span></label>
         </section>
 
         <section data-schritt="3" hidden>

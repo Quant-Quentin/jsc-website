@@ -1,0 +1,53 @@
+---
+import Textseite from '../components/Textseite.astro';
+import k from '../inhalte/konferenz.json';
+import { url } from '../lib/url';
+const b = k.bank;
+const zeilen = [
+  { name: 'Empfänger', wert: b.empfaenger, kopie: b.empfaenger },
+  { name: 'IBAN', wert: b.iban, kopie: b.iban.replaceAll(' ', '') },
+  { name: 'BIC', wert: b.bic, kopie: b.bic },
+  { name: 'Verwendungszweck', wert: `${b.zweck} + Vorname Nachname`, kopie: `${b.zweck} ` },
+];
+---
+<Textseite titel="Bankverbindung" anzeige="Bank&shy;verbindung" beschreibung={`Kontodaten für den Teilnahmebeitrag der ${k.name}.`}>
+  <p class="lesen">Bitte überweise deinen Teilnahmebeitrag innerhalb von 14 Tagen nach der Anmeldung auf dieses Konto.</p>
+  <dl class="rot">
+    {zeilen.map((z) => (
+      <div><dt>{z.name}</dt><dd>{z.wert}</dd><button type="button" class="knopf" data-kopie={z.kopie} aria-label={`${z.name} kopieren`} hidden>Kopieren</button></div>
+    ))}
+  </dl>
+  <p class="nur-vorlesen" role="status"></p>
+  <p class="lesen">Schreib beim Verwendungszweck den Vor- und Nachnamen der Person dazu, die angemeldet ist. So können wir deine Zahlung zuordnen. Alles Weitere zu Anzahlung und Abmeldung steht in den <a href={url(k.rechtliches.Teilnahmebedingungen)}>Teilnahmebedingungen</a>.</p>
+</Textseite>
+
+<style>
+  dl { margin: clamp(2rem, 4vw, 4rem) calc(-1 * var(--rand)); padding: clamp(1rem, 2vw, 2rem) var(--rand); }
+  dl div { display: grid; grid-template-columns: 1fr 2.2fr auto; gap: 0.5rem 3rem; align-items: center; padding: 1.5rem 0; }
+  dl div + div { border-top: var(--linie); }
+  dt { font-size: 1.125rem; font-weight: 750; text-transform: uppercase; }
+  dd { font-size: clamp(1.25rem, 2.5vw, 2.5rem); font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; min-width: 0; }
+  .knopf { min-height: 3rem; min-width: 9rem; padding: 0.6rem 1.25rem; }
+  .knopf[hidden] { display: none; }
+  @media (max-width: 56rem) {
+    dl div { grid-template-columns: 1fr; gap: 0.35rem; }
+    dd { font-size: clamp(1.05rem, 5.2vw, 2rem); }
+    .knopf { justify-self: start; margin-top: 0.75rem; }
+  }
+</style>
+
+<script>
+  const status = document.querySelector('[role=status]')!;
+  for (const knopf of document.querySelectorAll<HTMLButtonElement>('[data-kopie]')) {
+    if (!navigator.clipboard) break;
+    knopf.hidden = false;
+    let zurueck = 0;
+    knopf.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(knopf.dataset.kopie!); } catch { knopf.textContent = 'Bitte markieren'; return; }
+      knopf.textContent = 'Kopiert';
+      status.textContent = `${knopf.closest('div')!.querySelector('dt')!.textContent} kopiert`;
+      clearTimeout(zurueck);
+      zurueck = window.setTimeout(() => { knopf.textContent = 'Kopieren'; status.textContent = ''; }, 2000);
+    });
+  }
+</script>

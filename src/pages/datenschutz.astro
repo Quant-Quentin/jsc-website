@@ -1,0 +1,31 @@
+---
+import Textseite from '../components/Textseite.astro';
+import k from '../inhalte/konferenz.json';
+const v = k.verein;
+---
+<Textseite titel="Datenschutz" beschreibung={`Datenschutzerklärung der ${k.name}.`} offen="Entwurf für die Testversion, vor dem Start noch rechtlich prüfen">
+  <section><h2>Verantwortlich</h2><div>
+    <p>{v.name}<br />{v.strasse}<br />{v.ort}</p>
+    <p><a href={`mailto:${v.kontakt}`}>{v.kontakt}</a></p>
+  </div></section>
+  <section><h2>Kurz gesagt</h2><div>
+    <p>Diese Website setzt keine Cookies, misst keine Besuche und lädt keine Schriften, Karten oder Videos von anderen Anbietern.</p>
+  </div></section>
+  <section><h2>Aufruf der Website</h2><div>
+    <p>Die Testversion liegt bei GitHub Pages, einem Dienst der GitHub Inc. in den USA. Wenn du die Seite öffnest, verarbeitet GitHub technische Daten wie deine IP-Adresse, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Website (Art. 6 Abs. 1 lit. f DSGVO).</p>
+    <p>Mehr dazu steht in der <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+  </div></section>
+  <section><h2>Anmeldung</h2><div>
+    <p>Das Anmeldeformular ist in der Testversion nur eine Vorschau. Was du dort einträgst, bleibt in deinem Browser. Es wird weder gespeichert noch verschickt.</p>
+  </div></section>
+  <section><h2>E-Mail</h2><div>
+    <p>Wenn du uns schreibst, verarbeiten wir deine Nachricht und deine Adresse, um dir zu antworten (Art. 6 Abs. 1 lit. b und f DSGVO). Wir löschen beides, sobald es nicht mehr gebraucht wird und keine gesetzliche Frist dagegen spricht.</p>
+  </div></section>
+  <section><h2>Links</h2><div>
+    <p>Instagram, Facebook, YouTube und Google Maps sind nur verlinkt. Erst wenn du einen Link öffnest, bekommen diese Anbieter Daten von dir.</p>
+  </div></section>
+  <section><h2>Deine Rechte</h2><div>
+    <p>Du kannst Auskunft über deine Daten verlangen, sie berichtigen, löschen, einschränken oder übertragen lassen und der Verarbeitung widersprechen. Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib uns dazu an <a href={`mailto:${v.kontakt}`}>{v.kontakt}</a>.</p>
+    <p>Du kannst dich auch bei einer Datenschutzbehörde beschweren. Für uns ist das Bayerische Landesamt für Datenschutzaufsicht in Ansbach zuständig.</p>
+  </div></section>
+</Textseite>

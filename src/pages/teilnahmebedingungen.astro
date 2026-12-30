@@ -1,0 +1,37 @@
+---
+import Textseite from '../components/Textseite.astro';
+import k from '../inhalte/konferenz.json';
+import { url } from '../lib/url';
+---
+<Textseite titel="Teilnahmebedingungen" anzeige="Teilnahme&shy;bedingungen" beschreibung={`Teilnahmebedingungen der ${k.name} ${k.jahr}.`} offen="Entwurf nach den Bedingungen vom letzten Jahr, bitte noch prüfen">
+  <section><h2>Teilnahme</h2><div>
+    <p>Du nimmst an allen Veranstaltungen der Konferenz teil, folgst den Anweisungen der Veranstalter und hältst dich an die Konferenzordnung.</p>
+    <p>Wer dagegen verstößt, kann von der Konferenz ausgeschlossen werden. Einen Anspruch auf Erstattung gibt es dann nicht.</p>
+    <p>Bist du unter 18, brauchen wir eine unterschriebene <a href={url(k.rechtliches['Einverständniserklärung'])} download>Einverständniserklärung</a> deiner Erziehungsberechtigten.</p>
+  </div></section>
+  <section><h2>Zahlung</h2><div>
+    <ul>
+      <li>Bitte überweise den Teilnahmebeitrag innerhalb von zwei Wochen nach deiner Anmeldung. Die Kontodaten findest du unter <a href={url(k.rechtliches.Bankverbindung)}>Bankverbindung</a>.</li>
+      <li>Meldest du dich bis zum 15.11.2026 an, reicht innerhalb der zwei Wochen eine Anzahlung von 50 €. Der Rest ist dann bis zum 01.12.2026 fällig.</li>
+      <li>Deine Anmeldung ist erst gültig, wenn deine Zahlung bei uns angekommen ist. Auch Zimmerwünsche berücksichtigen wir erst ab dann. Die Plätze sind begrenzt.</li>
+      <li>Ratenzahlung ist unter Umständen möglich. Schreib uns dazu an <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a>.</li>
+    </ul>
+  </div></section>
+  <section><h2>Abmeldung</h2><div>
+    <p>Abmelden kannst du dich per E-Mail an <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a>.</p>
+    <ul>
+      <li>Bis zum 30.11.2026 behalten wir 30 € Bearbeitungsgebühr ein. Den Rest bekommst du zurück.</li>
+      <li>Danach behalten wir den gesamten Teilnahmebeitrag ein.</li>
+    </ul>
+  </div></section>
+  <section><h2>Fotos und Videos</h2><div>
+    <p>Während der Konferenz macht Ecclesia Jugend Fotos, Videos und Tonaufnahmen. Wir nutzen sie für interne und externe Veröffentlichungen, zum Beispiel für Opener, Werbevideos und Live-Aufnahmen.</p>
+    <p>Mit deiner Teilnahme bist du damit einverstanden und räumst uns die ausschließlichen Nutzungsrechte daran ein. Eine Vergütung gibt es dafür nicht.</p>
+    <p>Du möchtest nicht fotografiert oder gefilmt werden? Dann sag uns das beim Check-in vor Ort.</p>
+  </div></section>
+  <section><h2>Deine Daten</h2><div>
+    <p>Wir verarbeiten deine Daten, um die Konferenz zu organisieren. Außerdem können wir dir E-Mails zu künftigen Veranstaltungen schicken. Dem kannst du jederzeit per E-Mail an <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a> widersprechen.</p>
+    <p>Du kannst Auskunft über deine Daten verlangen und sie berichtigen lassen. Mehr dazu steht unter <a href={url(k.rechtliches.Datenschutz)}>Datenschutz</a>.</p>
+  </div></section>
+  <section><h2>Einverständnis</h2><div><p>Mit deiner Anmeldung stimmst du diesen Teilnahme-, Zahlungs- und Datenschutzbestimmungen zu.</p></div></section>
+</Textseite>

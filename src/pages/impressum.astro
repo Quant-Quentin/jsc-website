@@ -1,0 +1,17 @@
+---
+import Textseite from '../components/Textseite.astro';
+import k from '../inhalte/konferenz.json';
+const v = k.verein;
+---
+<Textseite titel="Impressum" beschreibung={`Impressum der ${k.name}.`} offen="Noch zu ergänzen: Vorstand, Telefonnummer und Vereinsregister">
+  <section><h2>Verantwortlich</h2><div>
+    <p>{v.name}<br />{v.strasse}<br />{v.ort}</p>
+    <p>{v.name} ist verantwortlich für die Texte und Inhalte dieser Website.</p>
+  </div></section>
+  <section><h2>Kontakt</h2><div>
+    <p>{v.buero.name}<br />{v.buero.strasse}<br />{v.buero.ort}</p>
+    <p><a href={`mailto:${k.kontakt}`}>{k.kontakt}</a></p>
+  </div></section>
+  <section><h2>Veranstalter</h2><div><p>Die {k.name} wird veranstaltet von {v.name} und {v.partner}.</p></div></section>
+  <section><h2>Links</h2><div><p>Diese Website verlinkt auf Seiten anderer Anbieter, zum Beispiel Instagram, YouTube oder Google Maps. Für deren Inhalte sind die jeweiligen Betreiber verantwortlich.</p></div></section>
+</Textseite>

@@ -1,0 +1,31 @@
+---
+// Schlichte Textseite (Impressum, Datenschutz usw.): große Überschrift, darunter Abschnitte mit Titel links und Text rechts.
+import Seite from '../layouts/Seite.astro';
+import k from '../inhalte/konferenz.json';
+interface Props { titel: string; anzeige?: string; beschreibung?: string; offen?: string }
+const { titel, anzeige = titel, beschreibung, offen } = Astro.props;
+---
+<Seite titel={titel} beschreibung={beschreibung}>
+  <div class="text">
+    <h1 set:html={anzeige} />
+    {k.testversion && offen && <span class="beispiel">{offen}</span>}
+    <slot />
+  </div>
+</Seite>
+
+<style>
+  .text { padding: clamp(4rem, 8vw, 8rem) var(--rand) 0; }
+  h1 { font-size: clamp(2.2rem, 5vw, 5.75rem); hyphens: manual; margin-bottom: clamp(1.5rem, 2.5vw, 2.5rem); }
+  .text :global(section) { display: grid; grid-template-columns: 1fr 2.2fr; gap: 1rem 3rem; margin-top: clamp(3rem, 5vw, 5rem); }
+  .text :global(section > h2) { font-size: clamp(1.25rem, 1.7vw, 1.6rem); line-height: 1.15; color: var(--rot); hyphens: manual; }
+  .text :global(section > div) { display: grid; gap: 1rem; max-width: 62ch; min-width: 0; }
+  .text :global(section > div a) { overflow-wrap: anywhere; text-underline-offset: 0.2em; }
+  .text :global(section > div a:hover) { text-decoration-color: var(--rot); text-decoration-thickness: 3px; }
+  .text :global(section li) { position: relative; padding-left: 1.75rem; }
+  .text :global(section li + li) { margin-top: 0.75rem; }
+  .text :global(section li::before) { content: '//'; position: absolute; left: 0; color: var(--rot); font-weight: 600; }
+  @media (max-width: 56rem) {
+    h1 { font-size: clamp(2rem, 10.5vw, 4.5rem); }
+    .text :global(section) { grid-template-columns: 1fr; }
+  }
+</style>
