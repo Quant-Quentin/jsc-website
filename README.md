@@ -1,10 +1,11 @@
 # Website der Jesus Saves Conference
 
-Testversion der neuen Seite. Gebaut mit [Astro](https://astro.build), das Ergebnis ist reines HTML ohne Server.
+Testversion für eine neue Konferenz-Info & Anmeldeseite. Gebaut mit [Astro](https://astro.build), das Ergebnis ist reines HTML ohne Server.
 
 ## Inhalte ändern
 
-Alles, was sich jedes Jahr ändert, liegt in `src/inhalte/`. Auf GitHub Datei öffnen, Stift anklicken, ändern, speichern. Nach etwa einer Minute ist die Seite neu gebaut.
+Alles, was sich jedes Jahr ändert, liegt in `src/inhalte/`. Auf GitHub Datei öffnen, Elemente neu schreiben, speichern. 
+Nach etwa einer Minute ist die Seite neu gebaut.
 
 | Datei | Inhalt |
 | --- | --- |
@@ -27,23 +28,10 @@ Der Schalter `zustand` in `konferenz.json` ändert Button und Texte auf der ganz
 
 Mit `"testversion": true` sperrt die Seite Suchmaschinen aus, zeigt oben einen Hinweis und rechnet Preise mit dem festen `testDatum`. Die Anmeldung ist zum Durchklicken, sie speichert und verschickt nichts.
 
-Für den Livegang: `testversion` auf `false`, beim Hoster `SITE_URL=https://silvester-anmeldung.de` und `BASE_PATH=/` setzen. Vorher muss die Anmeldung an Datenbank und E-Mail angebunden sein.
-
-## Entwickeln
-
-```bash
-npm install
-npm run dev      # Vorschau unter http://localhost:4321/jsc-website/
-npm test         # prüft die Preisberechnung
-npm run build
-```
-
-Jeder Stand auf `main` wird automatisch auf GitHub Pages veröffentlicht. Keine echten Anmeldedaten in dieses Repository legen.
-
 ## Design
 
-Schwarzer Grund, Elemente in Weiß und Rot. Farben und Schrift stehen oben in `src/styles/seite.css`. Die Schrift ist [Anybody](https://fonts.google.com/specimen/Anybody) (freie Lizenz OFL). Die Design-Guideline 2026 sieht Bebas Neue vor, die Abweichung ist gewollt.
+Schwarzer Grund, Elemente in Weiß und Rot. Farben und Schrift stehen oben in `src/styles/seite.css`. Die Schrift ist [Anybody](https://fonts.google.com/specimen/Anybody) (freie Lizenz OFL).
 
-Die erste Fassung (weiß, mit Bebas Neue) ist der Commit `eaf1402` und bleibt unter `/v1/` online.
+Die erste Fassung (weiß) ist der Commit `eaf1402` und bleibt unter `/v1/` online.
 
 Der AWAKE-Schriftzug (`src/components/Buchstabe.astro`) gehört nur zur JSC 2026/27 und wird mit dem nächsten Motto getauscht.
