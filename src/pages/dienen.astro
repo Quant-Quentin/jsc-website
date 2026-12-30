@@ -9,7 +9,7 @@ import { url } from '../lib/url';
 ---
 <Seite titel="Dienen" beschreibung="Pack mit an: Such dir ein Team bei der Jesus Saves Conference.">
   <div class="titelbild">
-    <div class="bild fenster"><Image src={jesus} alt="" widths={[900, 1500, 2172]} sizes="100vw" class="foto" loading="eager" /></div>
+    <div class="bild"><Image src={jesus} alt="" widths={[900, 1500, 2172]} sizes="100vw" class="foto" loading="eager" /></div>
     <div class="text"><h1>Dienen</h1></div>
   </div>
 
@@ -18,7 +18,7 @@ import { url } from '../lib/url';
   </section>
 
   <section class="block teams" aria-labelledby="teams">
-    <h2 id="teams" data-rein>Finde dein Team</h2>
+    <h2 id="teams">Finde dein Team</h2>
     {t.beispiel && <span class="beispiel">Beispieltexte, eure Teams und Aufgaben folgen</span>}
     <ul>
       {t.teams.map((x) => (
@@ -28,7 +28,7 @@ import { url } from '../lib/url';
   </section>
 
   <section class="ende rot">
-    <div><h2 data-rein>Mach mit</h2><p class="lesen">Wähl dein Team direkt bei der Anmeldung. Fragen beantworten wir unter <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a>.</p></div>
+    <div><h2>Mach mit</h2><p class="lesen">Wähl dein Team direkt bei der Anmeldung. Fragen beantworten wir unter <a href={`mailto:${k.kontakt}`}>{k.kontakt}</a>.</p></div>
     <a class="knopf" href={url('anmeldung/')}>Mitarbeiten</a>
   </section>
 
@@ -38,6 +38,7 @@ import { url } from '../lib/url';
 <style>
   .gross { font-size: clamp(1.7rem, 4.2vw, 3.75rem); line-height: 1.02; text-transform: uppercase; max-width: 22ch; }
   cite { font-style: normal; }
+  .teams { border-top: var(--linie); }
   .teams h2 { margin-bottom: 1rem; }
   .teams ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin-top: 2.5rem; border-top: var(--linie); border-left: var(--linie); }
   .teams li { padding: 1.75rem 1.75rem 1.4rem; border-right: var(--linie); border-bottom: var(--linie); display: flex; flex-direction: column; gap: 0.6rem; }

@@ -13,7 +13,6 @@ Alles, was sich jedes Jahr ändert, liegt in `src/inhalte/`. Auf GitHub Datei ö
 | `fragen.json` | Häufige Fragen |
 | `teams.json` | Teams auf der Seite „Dienen“ |
 | `momente.json` | Bilder der Galerie, die Dateien liegen in `src/assets/` |
-| `programm.json` | Große Tafeln „Das erwartet dich“, die fünf Tage und „Gut zu wissen“ auf der Startseite |
 | `sprecher.json` | Sprecher und Bands als `{ "name": "…", "rolle": "…" }`. Der Block erscheint, sobald etwas drinsteht |
 | `teilen.json` | Dateien zum Herunterladen, sie liegen in `public/teilen/`. Zu jeder PNG gehört eine Vorschau mit der Endung `-klein.webp` |
 | `hotels.json` | Hotels in der Nähe |
