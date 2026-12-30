@@ -22,7 +22,7 @@ import { url } from '../lib/url';
     {t.beispiel && <span class="beispiel">Beispieltexte, eure Teams und Aufgaben folgen</span>}
     <ul>
       {t.teams.map((x) => (
-        <li><h3>{x.name}</h3><p>{x.kurz}</p><details><summary>Mehr lesen</summary><p>{x.mehr}</p></details></li>
+        <li><h3>{x.name}</h3><p>{x.kurz}</p><p>{x.mehr}</p></li>
       ))}
     </ul>
   </section>
@@ -39,13 +39,12 @@ import { url } from '../lib/url';
   .gross { font-size: clamp(1.7rem, 4.2vw, 3.75rem); line-height: 1.02; text-transform: uppercase; max-width: 22ch; }
   cite { font-style: normal; }
   .teams h2 { margin-bottom: 1rem; }
-  .teams ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); margin-top: 2.5rem; border-top: var(--linie); border-left: var(--linie); }
+  .teams ul { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 2.5rem; border-top: var(--linie); border-left: var(--linie); }
   .teams li { padding: 1.75rem 1.75rem 1.4rem; border-right: var(--linie); border-bottom: var(--linie); display: flex; flex-direction: column; gap: 0.6rem; }
   .teams h3 { font-size: 1.5rem; font-weight: 900; }
   .teams h3::before { content: ''; display: block; width: 1.75rem; height: 5px; background: var(--rot); margin-bottom: 1rem; }
-  details { margin-top: auto; }
-  summary { cursor: pointer; font-size: 0.95rem; padding: 0.6rem 0; }
-  summary:hover { text-decoration: underline; text-decoration-color: var(--rot); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
   .ende { display: flex; flex-wrap: wrap; gap: 1.5rem 3rem; align-items: center; justify-content: space-between; padding: clamp(3rem, 6vw, 5rem) var(--rand); }
   .ende p { margin-top: 0.75rem; }
+  @media (max-width: 64rem) { .teams ul { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 40rem) { .teams ul { grid-template-columns: 1fr; } }
 </style>

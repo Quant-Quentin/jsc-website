@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Seite from '../layouts/Seite.astro';
 import Startbild from '../components/Startbild.astro';
 import Momente from '../components/Momente.astro';
+import Pfeil from '../components/Pfeil.astro';
 import Preis from '../components/Preis.astro';
 import hand from '../assets/hand.jpg';
 import k from '../inhalte/konferenz.json';
@@ -37,10 +38,10 @@ import { zustand } from '../lib/zustand';
 
   <section class="block" aria-label="Infos">
     <ul class="wege">
-      <li><a href={url('infos/#termine')}><h3>Termine</h3><p>{k.zeitraum}</p></a></li>
-      <li><a href={url('infos/#unterkunft')}><h3>Unterkunft</h3><p>Im Tagungszentrum oder in einem Hotel in der Nähe</p></a></li>
-      <li><a href={url('infos/#fragen')}><h3>Häufige Fragen</h3><p>Anreise, Bezahlen, unter 18, Mitbringen</p></a></li>
-      <li><a href={url('infos/')}><h3>Mehr Infos</h3></a></li>
+      <li><a href={url('infos/#termine')}><h3>Termine</h3><p>{k.zeitraum}</p><Pfeil /></a></li>
+      <li><a href={url('infos/#unterkunft')}><h3>Unterkunft</h3><p>Im Tagungszentrum oder in einem Hotel in der Nähe</p><Pfeil /></a></li>
+      <li><a href={url('infos/#fragen')}><h3>Häufige Fragen</h3><p>Anreise, Bezahlen, unter 18, Mitbringen</p><Pfeil /></a></li>
+      <li><a href={url('infos/')}><h3>Mehr Infos</h3><Pfeil /></a></li>
     </ul>
   </section>
 
@@ -93,13 +94,13 @@ import { zustand } from '../lib/zustand';
   .wege a { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.35rem 2rem; align-items: center; padding: clamp(1.75rem, 3vw, 3rem) 0; text-decoration: none; transition: background 0.2s, padding 0.25s var(--hart); }
   .wege h3 { font-size: clamp(1.5rem, 3vw, 3rem); font-weight: 900; }
   .wege p { font-size: 1.125rem; }
-  .wege a::after { content: '→'; font-size: 2rem; grid-column: 3; }
+  .wege :global(.pfeil) { grid-column: 3; width: 2rem; height: 2rem; }
   .wege a:hover { background: var(--rot); padding-inline: 1.75rem; }
 
   .dienen { display: grid; grid-template-columns: 1fr 1.2fr; min-height: 82svh; margin-top: var(--luft); }
   .dienen .text { padding: var(--luft) clamp(1.25rem, 5vw, 5rem) var(--luft) var(--rand); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.5rem; }
-  .dienen .bild { position: relative; min-height: 24rem; }
-  .dienen .bild :global(img) { position: absolute; inset: 0; object-position: 78% 50%; }
+  .dienen .bild { position: relative; min-height: 24rem; overflow: hidden; }
+  .dienen .bild :global(img) { position: absolute; inset: -3% 0; height: 106%; max-width: none; object-position: 78% 50%; }
 
   .intro { margin: 1rem 0; }
   .karten { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5rem 1.5rem; margin-top: 2.5rem; }
@@ -113,7 +114,7 @@ import { zustand } from '../lib/zustand';
     .dienen { grid-template-columns: 1fr; }
     .einladung { min-height: 70svh; } .einladung p { justify-self: start; }
     .zahl { font-stretch: 88%; font-size: 22vw; } .preis { min-height: 74svh; }
-    .wege a { grid-template-columns: 1fr auto; } .wege p { grid-area: 2 / 1; } .wege a::after { grid-area: 1 / 2 / 3 / 3; }
+    .wege a { grid-template-columns: 1fr auto; } .wege p { grid-area: 2 / 1; } .wege :global(.pfeil) { grid-area: 1 / 2 / 3 / 3; }
     .dienen .bild { order: -1; min-height: 46svh; }
     .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
     .vorschau { padding: 0.75rem; }

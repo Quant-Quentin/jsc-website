@@ -117,10 +117,12 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
   form :global(.person > legend), #eltern legend { padding: 0 0.6rem 0 0.8rem; margin-left: -0.8rem; }
   form :global(.weg) { justify-self: end; margin: -1rem 0 -1rem; padding: 0.5rem 0; min-height: 2.75rem; background: none; border: 0; text-decoration: underline; cursor: pointer; }
   form :global(.weg:hover) { text-decoration-color: var(--rot); text-decoration-thickness: 3px; }
-  form :global(.felder) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 1.5rem; align-items: end; }
+  form :global(.felder) { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.25rem 1.5rem; align-items: start; }
   form :global(label) { font-weight: 600; min-width: 0; }
   form :global(small) { font-weight: 400; font-size: 0.875rem; }
   form :global(:is(input:not([type='radio'], [type='checkbox']), select, textarea)) { display: block; width: 100%; min-height: 3.25rem; margin-top: 0.35rem; padding: 0.6rem 0.8rem; border: 0; background: var(--weiss); color: var(--schwarz); color-scheme: light; font-weight: 500; }
+  form :global(.falsch) { display: block; margin-top: 0.4rem; font-weight: 600; }
+  form :global(.falsch::before) { content: ''; display: inline-block; width: 0.7rem; height: 0.7rem; margin-right: 0.5rem; background: var(--rot); }
   form :global([aria-invalid='true']) { box-shadow: inset 0 0 0 4px var(--rot); }
   form :global(:is([type='radio'], [type='checkbox'])) { accent-color: var(--rot); width: 1.35rem; height: 1.35rem; flex: none; margin: 0; }
   form :global(.arten legend) { margin-bottom: 0.75rem; font-size: 1.05rem; }
@@ -214,7 +216,9 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
       return el;
     };
 
-    const zeige = (n: number) => {
+    const zeige = (n: number, merken = true) => {
+      // Jeder Schritt ist ein Eintrag im Verlauf: „Zurück“ am Handy verwirft so keine Eingaben.
+      if (merken) history.pushState({ schritt: n }, '');
       schritt = n;
       fehler.hidden = true;
       form.querySelectorAll<HTMLElement>('[data-schritt]').forEach((s) => (s.hidden = Number(s.dataset.schritt) !== n));
@@ -242,10 +246,30 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
       }));
     };
 
+    const hinweis = (f: HTMLInputElement) => {
+      if (!f.value.trim()) return 'Bitte ausfüllen.';
+      if (f.type === 'email') return 'Bitte vollständig, zum Beispiel name@mail.de.';
+      return f.type === 'date' ? 'Bitte prüfe das Datum.' : 'Bitte prüfe diese Angabe.';
+    };
+    const ohneHinweis = (f: Element) => {
+      f.removeAttribute('aria-invalid');
+      const id = f.getAttribute('aria-describedby');
+      if (id) document.getElementById(id)?.remove();
+      f.removeAttribute('aria-describedby');
+    };
+
     const pruefe = () => {
       const felder = [...form.querySelectorAll<HTMLInputElement>(`[data-schritt="${schritt}"] :is(input, select, textarea)`)].filter((f) => f.willValidate);
       const falsch = felder.filter((f) => !f.checkValidity() || (f.required && f.type !== 'checkbox' && !f.value.trim()));
-      felder.forEach((f) => (falsch.includes(f) ? f.setAttribute('aria-invalid', 'true') : f.removeAttribute('aria-invalid')));
+      felder.forEach((f, i) => {
+        ohneHinweis(f);
+        if (!falsch.includes(f)) return;
+        f.setAttribute('aria-invalid', 'true');
+        if (f.type === 'checkbox') return;
+        const id = `falsch-${schritt}-${i}`;
+        f.setAttribute('aria-describedby', id);
+        f.closest('label')!.insertAdjacentElement('beforeend', Object.assign(document.createElement('small'), { id, className: 'falsch', textContent: hinweis(f) }));
+      });
       fehler.hidden = falsch.length === 0;
       if (!falsch.length) return true;
       const nur = falsch[0];
@@ -257,8 +281,18 @@ const schritte = ['Personen', 'Kontakt', 'Prüfen'];
     };
 
     $('#dazu').addEventListener('click', () => $('input', neu()).focus());
-    $('#zurueck').addEventListener('click', () => zeige(schritt - 1));
-    form.addEventListener('input', (e) => { (e.target as Element).removeAttribute('aria-invalid'); rechne(); });
+    $('#zurueck').addEventListener('click', () => history.back());
+    addEventListener('popstate', (e) => {
+      if (schritt === 3) return location.reload();
+      const n = e.state?.schritt ?? 0;
+      if (n > schritt && !pruefe()) return history.back();
+      zeige(n, false);
+    });
+    history.replaceState({ schritt: 0 }, '');
+    let angefangen = false;
+    form.addEventListener('input', () => (angefangen = true));
+    addEventListener('beforeunload', (e) => { if (angefangen && schritt < 3) e.preventDefault(); });
+    form.addEventListener('input', (e) => { ohneHinweis(e.target as Element); rechne(); });
     form.addEventListener('submit', (e) => { e.preventDefault(); if (pruefe()) zeige(schritt + 1); });
     neu();
   }
