@@ -2,13 +2,15 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Pfeil from './Pfeil.astro';
+import taube from '../assets/taube.jpg';
 import m from '../inhalte/momente.json';
 interface Props { titel?: string }
 const { titel = 'JSC-Momente' } = Astro.props;
-const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/*.{jpg,jpeg,png,webp}', { eager: true });
-const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].default }));
+const dateien = import.meta.glob<{ default: ImageMetadata }>('../assets/momente/*.{jpg,jpeg,png,webp}', { eager: true });
+const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/momente/${b.bild}`].default }));
 ---
 <section id="momente" aria-labelledby="momente-titel">
+  <div class="taube"><Image src={taube} alt="" widths={[700, 1063]} sizes="100vw" class="foto" /></div>
   <div class="kopfzeile">
     <h2 id="momente-titel" class="riesig">{titel}</h2>
     {m.beispiel && <span class="beispiel">Beispielbilder, eure Fotos folgen</span>}
@@ -21,8 +23,8 @@ const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].
     {bilder.map((b) => {
       const v = b.src.width / b.src.height;
       return (
-        <li style={`--v:${Math.min(1.9, Math.max(0.62, v))};--f:${b.fokus ?? '50%'}`}>
-          <Image src={b.src} alt={b.text} widths={[480, 900, 1500]} sizes="(max-width: 56rem) 85vw, 60vw" class="foto" />
+        <li style={`--v:${v}`}>
+          <Image src={b.src} alt={b.text} widths={[480, 800, 1200]} sizes={`(max-width: 56rem) ${v > 1 ? 82 : 60}vw, ${v > 1 ? 52 : 24}vw`} />
         </li>
       );
     })}
@@ -30,17 +32,28 @@ const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/${b.bild}`].
 </section>
 
 <style>
-  .kopfzeile { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 1.5rem; padding: var(--luft) var(--rand) 2.25rem; }
+  /* Die Taube steht fest im Hintergrund und läuft oben und unten ins Schwarz aus, die Fotos gleiten darüber */
+  #momente { position: relative; overflow-x: clip; }
+  .taube { position: absolute; inset: calc(var(--luft) + clamp(2rem, 5.5vw, 6rem)) 0 auto; aspect-ratio: 1063 / 396; mask-image: linear-gradient(transparent, #000 34%, #000 62%, transparent); }
+  .kopfzeile { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 1rem 1.5rem; padding: var(--luft) var(--rand) 0; }
   .kopfzeile .beispiel { grid-area: 2 / 1; justify-self: start; }
   .pfeile { display: flex; }
-  @media (max-width: 56rem) { .kopfzeile h2 { grid-column: 1 / -1; } .kopfzeile .beispiel { align-self: center; } .pfeile { grid-area: 2 / 2; } }
-  .pfeile .knopf:disabled { background: var(--dunkel); color: #8a8a8a; cursor: default; }
+  @media (min-width: 56.01rem) { .pfeile { transform: translateY(calc(21vw - 1.5rem)); } } /* direkt über den Fotos */
   .pfeile .knopf { width: 3.5rem; padding: 0; font-size: 1.35rem; }
-  .strecke { display: flex; height: clamp(22rem, 72svh, 48rem); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .pfeile .knopf:disabled { background: var(--dunkel); color: #8a8a8a; cursor: default; }
+  .strecke { position: relative; display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); margin-top: 21vw; padding: 0 var(--rand); height: clamp(20rem, 58svh, 38rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--rand); scrollbar-width: none; }
   .strecke::-webkit-scrollbar { display: none; }
-  li :global(img) { object-position: var(--f) 50%; }
   .strecke:focus-visible { outline-offset: -4px; }
-  li { flex: none; height: 100%; aspect-ratio: var(--v); max-width: 88vw; scroll-snap-align: center; }
+  li { flex: none; height: 100%; aspect-ratio: var(--v); max-width: 82vw; scroll-snap-align: start; }
+  li :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: clamp(1rem, 1.6vw, 1.75rem); }
+  @media (max-width: 56rem) {
+    .kopfzeile h2 { grid-column: 1 / -1; }
+    .kopfzeile .beispiel { align-self: center; }
+    .pfeile { grid-area: 2 / 2; }
+    .taube { inset-block-start: calc(var(--luft) + 3.5rem); aspect-ratio: 1 / 1; }
+    .taube :global(img) { object-position: 22% 50%; }
+    .strecke { margin-top: 38vw; height: clamp(18rem, 48svh, 26rem); }
+  }
 </style>
 
 <script>
