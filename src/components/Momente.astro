@@ -41,7 +41,7 @@ const bilder = m.bilder.map((b) => ({ ...b, src: dateien[`../assets/momente/${b.
   @media (min-width: 56.01rem) { .pfeile { transform: translateY(calc(21vw - 1.5rem)); } } /* direkt über den Fotos */
   .pfeile .knopf { width: 3.5rem; padding: 0; font-size: 1.35rem; }
   .pfeile .knopf:disabled { background: var(--dunkel); color: #8a8a8a; cursor: default; }
-  .strecke { position: relative; display: flex; gap: clamp(0.75rem, 1.4vw, 1.5rem); margin-top: 21vw; padding: 0 var(--rand); height: clamp(20rem, 58svh, 38rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--rand); scrollbar-width: none; }
+  .strecke { position: relative; display: flex; gap: clamp(1.25rem, 2.5vw, 2.75rem); margin-top: 21vw; padding: 0 var(--rand); height: clamp(20rem, 58svh, 38rem); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 var(--rand); scrollbar-width: none; }
   .strecke::-webkit-scrollbar { display: none; }
   .strecke:focus-visible { outline-offset: -4px; }
   li { flex: none; height: 100%; aspect-ratio: var(--v); max-width: 82vw; scroll-snap-align: start; }

@@ -1,9 +1,9 @@
 {
   "beispiel": false,
   "bilder": [
-    { "bild": "faeuste.jpg", "text": "Junge Leute singen mit erhobenen Fäusten" },
-    { "bild": "lobpreis.jpg", "text": "Sängerin mit erhobener Hand im roten Bühnenlicht" },
     { "bild": "buehne.jpg", "text": "Lobpreis auf der Bühne mit erhobener Hand" },
+    { "bild": "lobpreis.jpg", "text": "Sängerin mit erhobener Hand im roten Bühnenlicht" },
+    { "bild": "faeuste.jpg", "text": "Junge Leute singen mit erhobenen Fäusten" },
     { "bild": "ich-glaube.jpg", "text": "Jemand steht vor der Bühne, auf dem T-Shirt steht Ich glaube" },
     { "bild": "volleyball.jpg", "text": "Aufschlag beim Volleyball im Saal" },
     { "bild": "begegnung.jpg", "text": "Freunde begrüßen sich vor der Bühne" },
