@@ -115,6 +115,25 @@ import { zustand } from '../lib/zustand';
   .karten a:hover .vorschau { background: var(--rot); }
   .laden { display: inline-block; margin-top: 0.5rem; font-size: 0.95rem; border-bottom: 3px solid var(--rot); }
 
+  /* Preis: Die Blöcke wachsen nacheinander von unten hoch */
+  .zahl:global(.wartet) :global(path) { clip-path: inset(100% 0 0 0); }
+  .zahl:global(.da) :global(path) { animation: wachsen 0.95s var(--hart) backwards; }
+  .zahl:global(.da) :global(path:nth-child(2)) { animation-delay: 0.17s; }
+  .zahl:global(.da) :global(path:nth-child(3)) { animation-delay: 0.31s; }
+  .zahl:global(.da) :global(path:nth-child(4)) { animation-delay: 0.43s; }
+  @keyframes wachsen { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+  /* Teilen: Die Bilder liegen als Stapel da und werden dann ausgeteilt. --p ist der Platz in der Reihe. */
+  .karten li { --p: 0; position: relative; --stapel: translateX(calc(var(--p) * (-100% - var(--spalt) + 0.6rem))) rotate(calc(var(--p) * 2.5deg)); }
+  .karten li:nth-child(2) { --p: 1; z-index: -1; } .karten li:nth-child(3) { --p: 2; z-index: -2; } .karten li:nth-child(4) { --p: 3; z-index: -3; }
+  .karten { --spalt: 1.5rem; isolation: isolate; }
+  .karten li:global(.wartet) .vorschau { transform: var(--stapel); }
+  .karten li:global(.wartet) :is(h3, p, .laden) { opacity: 0; }
+  .karten li:global(.da) .vorschau { animation: austeilen 1.1s cubic-bezier(0.77, 0, 0.175, 1) calc(0.15s + var(--p) * 0.08s) backwards; }
+  .karten li:global(.da) :is(h3, p, .laden) { animation: einblenden 0.5s ease-out calc(0.95s + var(--p) * 0.08s) backwards; }
+  @keyframes austeilen { from { transform: var(--stapel); } }
+  @keyframes einblenden { from { opacity: 0; } }
+
   @media (max-width: 56rem) {
     .dienen { grid-template-columns: 1fr; }
     .einladung { min-height: 70svh; } .einladung p { justify-self: start; }
@@ -122,7 +141,14 @@ import { zustand } from '../lib/zustand';
     .preis { min-height: 66svh; padding-inline: var(--rand); }
     .wege a { padding-left: var(--rand); min-height: 8.5rem; }
     .dienen .bild { order: -1; min-height: 46svh; }
-    .karten { grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .karten { --spalt: 1rem; grid-template-columns: 1fr 1fr; gap: 2rem 1rem; }
+    .karten li:nth-child(3) { --p: 0; } .karten li:nth-child(4) { --p: 1; }
     .vorschau { padding: 0.75rem; }
   }
 </style>
+
+<script>
+  import { auftritt } from '../lib/auftritt';
+  auftritt('.zahl', 0.6);
+  auftritt('.karten li', 0.45);
+</script>
